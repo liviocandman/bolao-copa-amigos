@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build outputs
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# environment
+.env
+.env.*
+!.env.example
+
+# local tools
+.DS_Store
+Thumbs.db
+*.log
+
+# supabase local
+supabase/.branches/
+supabase/.temp/

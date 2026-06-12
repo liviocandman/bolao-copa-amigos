@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #f7f8f3;
+  color: #17211b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(247, 248, 243, 0.92)),
+    #f7f8f3;
+  color: #17211b;
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8;
+  }
+
+  .page-title {
+    @apply flex flex-col gap-2;
+  }
+
+  .page-title h1 {
+    @apply text-3xl font-bold tracking-normal text-ink sm:text-4xl;
+  }
+
+  .page-title p {
+    @apply max-w-2xl text-sm leading-6 text-muted sm:text-base;
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-white p-4 shadow-sm;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink outline-none ring-ocean/20 transition focus:border-ocean focus:ring-4;
+  }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-normal text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-transparent px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-pitch text-white hover:bg-emerald-800;
+  }
+
+  .btn-secondary {
+    @apply border-line bg-white text-ink hover:bg-field;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold;
+  }
+}

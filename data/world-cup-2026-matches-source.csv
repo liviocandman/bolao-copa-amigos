@@ -1,0 +1,105 @@
+match_number,fifa_match_id,phase,group,team_a,team_b,starts_at,local_date,stadium,city,country,multiplier
+1,400021443,Grupo A,Grupo A,Mexico,South Africa,2026-06-11T19:00:00Z,2026-06-11T13:00:00Z,Mexico City Stadium,Mexico City,MEX,1
+2,400021441,Grupo A,Grupo A,Korea Republic,Czechia,2026-06-12T02:00:00Z,2026-06-11T20:00:00Z,Guadalajara Stadium,Guadalajara,MEX,1
+3,400021449,Grupo B,Grupo B,Canada,Bosnia and Herzegovina,2026-06-12T19:00:00Z,2026-06-12T15:00:00Z,Toronto Stadium,Toronto,CAN,1
+4,400021458,Grupo D,Grupo D,USA,Paraguay,2026-06-13T01:00:00Z,2026-06-12T18:00:00Z,Los Angeles Stadium,Los Angeles,USA,1
+5,400021453,Grupo C,Grupo C,Haiti,Scotland,2026-06-14T01:00:00Z,2026-06-13T21:00:00Z,Boston Stadium,Boston,USA,1
+6,400021463,Grupo D,Grupo D,Australia,Türkiye,2026-06-14T04:00:00Z,2026-06-13T21:00:00Z,BC Place Vancouver,Vancouver,CAN,1
+7,400021456,Grupo C,Grupo C,Brazil,Morocco,2026-06-13T22:00:00Z,2026-06-13T18:00:00Z,New York/New Jersey Stadium,New Jersey,USA,1
+8,400021447,Grupo B,Grupo B,Qatar,Switzerland,2026-06-13T19:00:00Z,2026-06-13T12:00:00Z,San Francisco Bay Area Stadium,San Francisco Bay Area,USA,1
+9,400021467,Grupo E,Grupo E,Côte d'Ivoire,Ecuador,2026-06-14T23:00:00Z,2026-06-14T19:00:00Z,Philadelphia Stadium,Philadelphia,USA,1
+10,400021464,Grupo E,Grupo E,Germany,Curaçao,2026-06-14T17:00:00Z,2026-06-14T12:00:00Z,Houston Stadium,Houston,USA,1
+11,400021470,Grupo F,Grupo F,Netherlands,Japan,2026-06-14T20:00:00Z,2026-06-14T15:00:00Z,Dallas Stadium,Dallas,USA,1
+12,400021474,Grupo F,Grupo F,Sweden,Tunisia,2026-06-15T02:00:00Z,2026-06-14T20:00:00Z,Monterrey Stadium,Monterrey,MEX,1
+13,400021486,Grupo H,Grupo H,Saudi Arabia,Uruguay,2026-06-15T22:00:00Z,2026-06-15T18:00:00Z,Miami Stadium,Miami,USA,1
+14,400021482,Grupo H,Grupo H,Spain,Cabo Verde,2026-06-15T16:00:00Z,2026-06-15T12:00:00Z,Atlanta Stadium,Atlanta,USA,1
+15,400021476,Grupo G,Grupo G,IR Iran,New Zealand,2026-06-16T01:00:00Z,2026-06-15T18:00:00Z,Los Angeles Stadium,Los Angeles,USA,1
+16,400021478,Grupo G,Grupo G,Belgium,Egypt,2026-06-15T19:00:00Z,2026-06-15T12:00:00Z,Seattle Stadium,Seattle,USA,1
+17,400021490,Grupo I,Grupo I,France,Senegal,2026-06-16T19:00:00Z,2026-06-16T15:00:00Z,New York/New Jersey Stadium,New Jersey,USA,1
+18,400021488,Grupo I,Grupo I,Iraq,Norway,2026-06-16T22:00:00Z,2026-06-16T18:00:00Z,Boston Stadium,Boston,USA,1
+19,400021496,Grupo J,Grupo J,Argentina,Algeria,2026-06-17T01:00:00Z,2026-06-16T20:00:00Z,Kansas City Stadium,Kansas City,USA,1
+20,400021498,Grupo J,Grupo J,Austria,Jordan,2026-06-17T04:00:00Z,2026-06-16T21:00:00Z,San Francisco Bay Area Stadium,San Francisco Bay Area,USA,1
+21,400021510,Grupo L,Grupo L,Ghana,Panama,2026-06-17T23:00:00Z,2026-06-17T19:00:00Z,Toronto Stadium,Toronto,CAN,1
+22,400021507,Grupo L,Grupo L,England,Croatia,2026-06-17T20:00:00Z,2026-06-17T15:00:00Z,Dallas Stadium,Dallas,USA,1
+23,400021502,Grupo K,Grupo K,Portugal,Congo DR,2026-06-17T17:00:00Z,2026-06-17T12:00:00Z,Houston Stadium,Houston,USA,1
+24,400021504,Grupo K,Grupo K,Uzbekistan,Colombia,2026-06-18T02:00:00Z,2026-06-17T20:00:00Z,Mexico City Stadium,Mexico City,MEX,1
+25,400021440,Grupo A,Grupo A,Czechia,South Africa,2026-06-18T16:00:00Z,2026-06-18T12:00:00Z,Atlanta Stadium,Atlanta,USA,1
+26,400021446,Grupo B,Grupo B,Switzerland,Bosnia and Herzegovina,2026-06-18T19:00:00Z,2026-06-18T12:00:00Z,Los Angeles Stadium,Los Angeles,USA,1
+27,400021450,Grupo B,Grupo B,Canada,Qatar,2026-06-18T22:00:00Z,2026-06-18T15:00:00Z,BC Place Vancouver,Vancouver,CAN,1
+28,400021442,Grupo A,Grupo A,Mexico,Korea Republic,2026-06-19T01:00:00Z,2026-06-18T19:00:00Z,Guadalajara Stadium,Guadalajara,MEX,1
+29,400021457,Grupo C,Grupo C,Brazil,Haiti,2026-06-20T00:30:00Z,2026-06-19T20:30:00Z,Philadelphia Stadium,Philadelphia,USA,1
+30,400021454,Grupo C,Grupo C,Scotland,Morocco,2026-06-19T22:00:00Z,2026-06-19T18:00:00Z,Boston Stadium,Boston,USA,1
+31,400021460,Grupo D,Grupo D,Türkiye,Paraguay,2026-06-20T03:00:00Z,2026-06-19T20:00:00Z,San Francisco Bay Area Stadium,San Francisco Bay Area,USA,1
+32,400021462,Grupo D,Grupo D,USA,Australia,2026-06-19T19:00:00Z,2026-06-19T12:00:00Z,Seattle Stadium,Seattle,USA,1
+33,400021469,Grupo E,Grupo E,Germany,Côte d'Ivoire,2026-06-20T20:00:00Z,2026-06-20T16:00:00Z,Toronto Stadium,Toronto,CAN,1
+34,400021465,Grupo E,Grupo E,Ecuador,Curaçao,2026-06-21T00:00:00Z,2026-06-20T19:00:00Z,Kansas City Stadium,Kansas City,USA,1
+35,400021472,Grupo F,Grupo F,Netherlands,Sweden,2026-06-20T17:00:00Z,2026-06-20T12:00:00Z,Houston Stadium,Houston,USA,1
+36,400021475,Grupo F,Grupo F,Tunisia,Japan,2026-06-21T04:00:00Z,2026-06-20T22:00:00Z,Monterrey Stadium,Monterrey,MEX,1
+37,400021487,Grupo H,Grupo H,Uruguay,Cabo Verde,2026-06-21T22:00:00Z,2026-06-21T18:00:00Z,Miami Stadium,Miami,USA,1
+38,400021483,Grupo H,Grupo H,Spain,Saudi Arabia,2026-06-21T16:00:00Z,2026-06-21T12:00:00Z,Atlanta Stadium,Atlanta,USA,1
+39,400021477,Grupo G,Grupo G,Belgium,IR Iran,2026-06-21T19:00:00Z,2026-06-21T12:00:00Z,Los Angeles Stadium,Los Angeles,USA,1
+40,400021480,Grupo G,Grupo G,New Zealand,Egypt,2026-06-22T01:00:00Z,2026-06-21T18:00:00Z,BC Place Vancouver,Vancouver,CAN,1
+41,400021491,Grupo I,Grupo I,Norway,Senegal,2026-06-23T00:00:00Z,2026-06-22T20:00:00Z,New York/New Jersey Stadium,New Jersey,USA,1
+42,400021492,Grupo I,Grupo I,France,Iraq,2026-06-22T21:00:00Z,2026-06-22T17:00:00Z,Philadelphia Stadium,Philadelphia,USA,1
+43,400021494,Grupo J,Grupo J,Argentina,Austria,2026-06-22T17:00:00Z,2026-06-22T12:00:00Z,Dallas Stadium,Dallas,USA,1
+44,400021499,Grupo J,Grupo J,Jordan,Algeria,2026-06-23T03:00:00Z,2026-06-22T20:00:00Z,San Francisco Bay Area Stadium,San Francisco Bay Area,USA,1
+45,400021506,Grupo L,Grupo L,England,Ghana,2026-06-23T20:00:00Z,2026-06-23T16:00:00Z,Boston Stadium,Boston,USA,1
+46,400021511,Grupo L,Grupo L,Panama,Croatia,2026-06-23T23:00:00Z,2026-06-23T19:00:00Z,Toronto Stadium,Toronto,CAN,1
+47,400021503,Grupo K,Grupo K,Portugal,Uzbekistan,2026-06-23T17:00:00Z,2026-06-23T12:00:00Z,Houston Stadium,Houston,USA,1
+48,400021501,Grupo K,Grupo K,Colombia,Congo DR,2026-06-24T02:00:00Z,2026-06-23T20:00:00Z,Guadalajara Stadium,Guadalajara,MEX,1
+49,400021455,Grupo C,Grupo C,Scotland,Brazil,2026-06-24T22:00:00Z,2026-06-24T18:00:00Z,Miami Stadium,Miami,USA,1
+50,400021452,Grupo C,Grupo C,Morocco,Haiti,2026-06-24T22:00:00Z,2026-06-24T18:00:00Z,Atlanta Stadium,Atlanta,USA,1
+51,400021451,Grupo B,Grupo B,Switzerland,Canada,2026-06-24T19:00:00Z,2026-06-24T12:00:00Z,BC Place Vancouver,Vancouver,CAN,1
+52,400021448,Grupo B,Grupo B,Bosnia and Herzegovina,Qatar,2026-06-24T19:00:00Z,2026-06-24T12:00:00Z,Seattle Stadium,Seattle,USA,1
+53,400021444,Grupo A,Grupo A,Czechia,Mexico,2026-06-25T01:00:00Z,2026-06-24T19:00:00Z,Mexico City Stadium,Mexico City,MEX,1
+54,400021445,Grupo A,Grupo A,South Africa,Korea Republic,2026-06-25T01:00:00Z,2026-06-24T19:00:00Z,Monterrey Stadium,Monterrey,MEX,1
+55,400021468,Grupo E,Grupo E,Curaçao,Côte d'Ivoire,2026-06-25T20:00:00Z,2026-06-25T16:00:00Z,Philadelphia Stadium,Philadelphia,USA,1
+56,400021466,Grupo E,Grupo E,Ecuador,Germany,2026-06-25T20:00:00Z,2026-06-25T16:00:00Z,New York/New Jersey Stadium,New Jersey,USA,1
+57,400021471,Grupo F,Grupo F,Japan,Sweden,2026-06-25T23:00:00Z,2026-06-25T18:00:00Z,Dallas Stadium,Dallas,USA,1
+58,400021473,Grupo F,Grupo F,Tunisia,Netherlands,2026-06-25T23:00:00Z,2026-06-25T18:00:00Z,Kansas City Stadium,Kansas City,USA,1
+59,400021459,Grupo D,Grupo D,Türkiye,USA,2026-06-26T02:00:00Z,2026-06-25T19:00:00Z,Los Angeles Stadium,Los Angeles,USA,1
+60,400021461,Grupo D,Grupo D,Paraguay,Australia,2026-06-26T02:00:00Z,2026-06-25T19:00:00Z,San Francisco Bay Area Stadium,San Francisco Bay Area,USA,1
+61,400021489,Grupo I,Grupo I,Norway,France,2026-06-26T19:00:00Z,2026-06-26T15:00:00Z,Boston Stadium,Boston,USA,1
+62,400021493,Grupo I,Grupo I,Senegal,Iraq,2026-06-26T19:00:00Z,2026-06-26T15:00:00Z,Toronto Stadium,Toronto,CAN,1
+63,400021479,Grupo G,Grupo G,Egypt,IR Iran,2026-06-27T03:00:00Z,2026-06-26T20:00:00Z,Seattle Stadium,Seattle,USA,1
+64,400021481,Grupo G,Grupo G,New Zealand,Belgium,2026-06-27T03:00:00Z,2026-06-26T20:00:00Z,BC Place Vancouver,Vancouver,CAN,1
+65,400021485,Grupo H,Grupo H,Cabo Verde,Saudi Arabia,2026-06-27T00:00:00Z,2026-06-26T19:00:00Z,Houston Stadium,Houston,USA,1
+66,400021484,Grupo H,Grupo H,Uruguay,Spain,2026-06-27T00:00:00Z,2026-06-26T18:00:00Z,Guadalajara Stadium,Guadalajara,MEX,1
+67,400021508,Grupo L,Grupo L,Panama,England,2026-06-27T21:00:00Z,2026-06-27T17:00:00Z,New York/New Jersey Stadium,New Jersey,USA,1
+68,400021509,Grupo L,Grupo L,Croatia,Ghana,2026-06-27T21:00:00Z,2026-06-27T17:00:00Z,Philadelphia Stadium,Philadelphia,USA,1
+69,400021497,Grupo J,Grupo J,Algeria,Austria,2026-06-28T02:00:00Z,2026-06-27T21:00:00Z,Kansas City Stadium,Kansas City,USA,1
+70,400021495,Grupo J,Grupo J,Jordan,Argentina,2026-06-28T02:00:00Z,2026-06-27T21:00:00Z,Dallas Stadium,Dallas,USA,1
+71,400021505,Grupo K,Grupo K,Colombia,Portugal,2026-06-27T23:30:00Z,2026-06-27T19:30:00Z,Miami Stadium,Miami,USA,1
+72,400021500,Grupo K,Grupo K,Congo DR,Uzbekistan,2026-06-27T23:30:00Z,2026-06-27T19:30:00Z,Atlanta Stadium,Atlanta,USA,1
+73,400021518,16 avos,,2o Grupo A,2o Grupo B,2026-06-28T19:00:00Z,2026-06-28T12:00:00Z,Los Angeles Stadium,Los Angeles,USA,2
+74,400021513,16 avos,,1o Grupo E,3o Grupo A/B/C/D/F,2026-06-29T20:30:00Z,2026-06-29T16:30:00Z,Boston Stadium,Boston,USA,2
+75,400021522,16 avos,,1o Grupo F,2o Grupo C,2026-06-30T01:00:00Z,2026-06-29T19:00:00Z,Monterrey Stadium,Monterrey,MEX,2
+76,400021516,16 avos,,1o Grupo C,2o Grupo F,2026-06-29T17:00:00Z,2026-06-29T12:00:00Z,Houston Stadium,Houston,USA,2
+77,400021523,16 avos,,1o Grupo I,3o Grupo C/D/F/G/H,2026-06-30T21:00:00Z,2026-06-30T17:00:00Z,New York/New Jersey Stadium,New Jersey,USA,2
+78,400021514,16 avos,,2o Grupo E,2o Grupo I,2026-06-30T17:00:00Z,2026-06-30T12:00:00Z,Dallas Stadium,Dallas,USA,2
+79,400021520,16 avos,,1o Grupo A,3o Grupo C/E/F/H/I,2026-07-01T01:00:00Z,2026-06-30T19:00:00Z,Mexico City Stadium,Mexico City,MEX,2
+80,400021512,16 avos,,1o Grupo L,3o Grupo E/H/I/J/K,2026-07-01T16:00:00Z,2026-07-01T12:00:00Z,Atlanta Stadium,Atlanta,USA,2
+81,400021524,16 avos,,1o Grupo D,3o Grupo B/E/F/I/J,2026-07-02T00:00:00Z,2026-07-01T17:00:00Z,San Francisco Bay Area Stadium,San Francisco Bay Area,USA,2
+82,400021525,16 avos,,1o Grupo G,3o Grupo A/E/H/I/J,2026-07-01T20:00:00Z,2026-07-01T13:00:00Z,Seattle Stadium,Seattle,USA,2
+83,400021526,16 avos,,2o Grupo K,2o Grupo L,2026-07-02T23:00:00Z,2026-07-02T19:00:00Z,Toronto Stadium,Toronto,CAN,2
+84,400021519,16 avos,,1o Grupo H,2o Grupo J,2026-07-02T19:00:00Z,2026-07-02T12:00:00Z,Los Angeles Stadium,Los Angeles,USA,2
+85,400021527,16 avos,,1o Grupo B,3o Grupo E/F/G/I/J,2026-07-03T03:00:00Z,2026-07-02T20:00:00Z,BC Place Vancouver,Vancouver,CAN,2
+86,400021521,16 avos,,1o Grupo J,2o Grupo H,2026-07-03T22:00:00Z,2026-07-03T18:00:00Z,Miami Stadium,Miami,USA,2
+87,400021517,16 avos,,1o Grupo K,3o Grupo D/E/I/J/L,2026-07-04T01:30:00Z,2026-07-03T20:30:00Z,Kansas City Stadium,Kansas City,USA,2
+88,400021515,16 avos,,2o Grupo D,2o Grupo G,2026-07-03T18:00:00Z,2026-07-03T13:00:00Z,Dallas Stadium,Dallas,USA,2
+89,400021533,Oitavas,,Vencedor Jogo 74,Vencedor Jogo 77,2026-07-04T21:00:00Z,2026-07-04T17:00:00Z,Philadelphia Stadium,Philadelphia,USA,2
+90,400021530,Oitavas,,Vencedor Jogo 73,Vencedor Jogo 75,2026-07-04T17:00:00Z,2026-07-04T12:00:00Z,Houston Stadium,Houston,USA,2
+91,400021532,Oitavas,,Vencedor Jogo 76,Vencedor Jogo 78,2026-07-05T20:00:00Z,2026-07-05T16:00:00Z,New York/New Jersey Stadium,New Jersey,USA,2
+92,400021531,Oitavas,,Vencedor Jogo 79,Vencedor Jogo 80,2026-07-06T00:00:00Z,2026-07-05T18:00:00Z,Mexico City Stadium,Mexico City,MEX,2
+93,400021529,Oitavas,,Vencedor Jogo 83,Vencedor Jogo 84,2026-07-06T19:00:00Z,2026-07-06T14:00:00Z,Dallas Stadium,Dallas,USA,2
+94,400021534,Oitavas,,Vencedor Jogo 81,Vencedor Jogo 82,2026-07-07T00:00:00Z,2026-07-06T17:00:00Z,Seattle Stadium,Seattle,USA,2
+95,400021528,Oitavas,,Vencedor Jogo 86,Vencedor Jogo 88,2026-07-07T16:00:00Z,2026-07-07T12:00:00Z,Atlanta Stadium,Atlanta,USA,2
+96,400021535,Oitavas,,Vencedor Jogo 85,Vencedor Jogo 87,2026-07-07T20:00:00Z,2026-07-07T13:00:00Z,BC Place Vancouver,Vancouver,CAN,2
+97,400021536,Quartas,,Vencedor Jogo 89,Vencedor Jogo 90,2026-07-09T20:00:00Z,2026-07-09T16:00:00Z,Boston Stadium,Boston,USA,2
+98,400021538,Quartas,,Vencedor Jogo 93,Vencedor Jogo 94,2026-07-10T19:00:00Z,2026-07-10T12:00:00Z,Los Angeles Stadium,Los Angeles,USA,2
+99,400021539,Quartas,,Vencedor Jogo 91,Vencedor Jogo 92,2026-07-11T21:00:00Z,2026-07-11T17:00:00Z,Miami Stadium,Miami,USA,2
+100,400021537,Quartas,,Vencedor Jogo 95,Vencedor Jogo 96,2026-07-12T01:00:00Z,2026-07-11T20:00:00Z,Kansas City Stadium,Kansas City,USA,2
+101,400021541,Semifinal,,Vencedor Jogo 97,Vencedor Jogo 98,2026-07-14T19:00:00Z,2026-07-14T14:00:00Z,Dallas Stadium,Dallas,USA,3
+102,400021540,Semifinal,,Vencedor Jogo 99,Vencedor Jogo 100,2026-07-15T19:00:00Z,2026-07-15T15:00:00Z,Atlanta Stadium,Atlanta,USA,3
+103,400021542,Disputa do 3o lugar,,Perdedor Jogo 101,Perdedor Jogo 102,2026-07-18T21:00:00Z,2026-07-18T17:00:00Z,Miami Stadium,Miami,USA,3
+104,400021543,Final,,Vencedor Jogo 101,Vencedor Jogo 102,2026-07-19T19:00:00Z,2026-07-19T15:00:00Z,New York/New Jersey Stadium,New Jersey,USA,3
