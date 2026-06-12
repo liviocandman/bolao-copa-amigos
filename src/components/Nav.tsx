@@ -11,9 +11,9 @@ import { getCurrentProfile } from "@/lib/auth";
 import { signOutAction } from "@/app/actions";
 
 const links = [
+  { href: "/tabela", label: "Tabela", icon: ListOrdered },
   { href: "/palpites", label: "Palpites", icon: ClipboardList },
   { href: "/ranking", label: "Ranking", icon: Trophy },
-  { href: "/tabela", label: "Tabela", icon: ListOrdered },
   { href: "/regras", label: "Regras", icon: BookOpen },
 ];
 
@@ -36,7 +36,6 @@ export async function Nav() {
               <span className="block text-base font-bold text-ink">
                 Bolao Copa Amigos
               </span>
-              <span className="block text-xs text-muted">MVP privado</span>
             </span>
           </Link>
 
