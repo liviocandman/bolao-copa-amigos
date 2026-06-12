@@ -31,6 +31,7 @@ export type Database = {
         Row: {
           id: string;
           name: string;
+          avatar_url: string | null;
           email: string;
           role: "user" | "admin";
           created_at: string;
@@ -38,6 +39,7 @@ export type Database = {
         Insert: {
           id: string;
           name: string;
+          avatar_url?: string | null;
           email: string;
           role?: "user" | "admin";
           created_at?: string;
@@ -45,6 +47,7 @@ export type Database = {
         Update: {
           id?: string;
           name?: string;
+          avatar_url?: string | null;
           email?: string;
           role?: "user" | "admin";
           created_at?: string;
@@ -171,6 +174,7 @@ export type Database = {
           total_points: number;
           exact_scores: number;
           correct_results: number;
+          avatar_url: string | null;
         };
         Relationships: [];
       };

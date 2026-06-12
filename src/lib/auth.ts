@@ -18,7 +18,7 @@ export async function getCurrentProfile(): Promise<Profile | null> {
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
-    .select("id,name,email,role,created_at")
+    .select("id,name,email,role,created_at,avatar_url")
     .eq("id", claimsData.claims.sub)
     .maybeSingle();
 

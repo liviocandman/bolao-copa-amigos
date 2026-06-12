@@ -6,7 +6,8 @@ const base = {
   user_id: "user",
   total_points: 0,
   exact_scores: 0,
-  correct_results: 0
+  correct_results: 0,
+  avatar_url: null
 } satisfies Omit<RankingRow, "name">;
 
 describe("sortRankingRows", () => {

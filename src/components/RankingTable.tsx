@@ -1,3 +1,4 @@
+import { RankingAvatar } from "@/components/RankingAvatar";
 import type { RankingRow } from "@/types/domain";
 
 type RankingTableProps = {
@@ -22,7 +23,15 @@ export function RankingTable({ rows }: RankingTableProps) {
             {rows.map((row, index) => (
               <tr key={row.user_id} className="border-t border-line">
                 <td className="px-4 py-3 font-bold text-muted">{index + 1}</td>
-                <td className="px-4 py-3 font-semibold text-ink">{row.name}</td>
+                <td className="px-4 py-3 font-semibold text-ink">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <RankingAvatar
+                      name={row.name}
+                      avatarUrl={row.avatar_url}
+                    />
+                    <span className="min-w-0 truncate">{row.name}</span>
+                  </div>
+                </td>
                 <td className="px-4 py-3 text-right font-bold text-ink">
                   {row.total_points}
                 </td>
