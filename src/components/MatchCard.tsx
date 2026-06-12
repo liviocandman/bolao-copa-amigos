@@ -3,6 +3,7 @@ import { formatDateTime } from "@/lib/dates";
 import { getMatchState, getMatchStateLabel } from "@/lib/match-status";
 import type { MatchWithPrediction } from "@/types/domain";
 import { PredictionForm } from "./PredictionForm";
+import { TeamName } from "./TeamName";
 
 type MatchCardProps = {
   match: MatchWithPrediction;
@@ -31,8 +32,10 @@ export function MatchCard({ match }: MatchCardProps) {
           <p className="text-xs font-semibold uppercase tracking-normal text-muted">
             {match.phase} · peso x{match.multiplier}
           </p>
-          <h2 className="mt-2 text-xl font-bold text-ink">
-            {match.team_a} x {match.team_b}
+          <h2 className="mt-2 flex flex-wrap items-center gap-2 text-xl font-bold text-ink">
+            <TeamName team={match.team_a} />
+            <span className="text-muted">x</span>
+            <TeamName team={match.team_b} />
           </h2>
           <p className="mt-2 flex items-center gap-2 text-sm text-muted">
             <Clock size={15} aria-hidden="true" />
@@ -78,6 +81,8 @@ export function MatchCard({ match }: MatchCardProps) {
       {state === "open" ? (
         <PredictionForm
           matchId={match.id}
+          teamA={match.team_a}
+          teamB={match.team_b}
           defaultGuessA={prediction?.guess_a}
           defaultGuessB={prediction?.guess_b}
         />

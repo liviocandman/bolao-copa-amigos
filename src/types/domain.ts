@@ -8,3 +8,22 @@ export type RankingRow = Database["public"]["Views"]["ranking"]["Row"];
 export type MatchWithPrediction = Match & {
   prediction: Prediction | null;
 };
+
+export type GroupStandingRow = {
+  position: number;
+  team: string;
+  points: number;
+  played: number;
+  wins: number;
+  draws: number;
+  losses: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+};
+
+export type GroupStandings = {
+  group: string;
+  rows: GroupStandingRow[];
+  hasProvisionalTie: boolean;
+};

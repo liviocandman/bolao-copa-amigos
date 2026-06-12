@@ -13,6 +13,7 @@
   "dependencies": {
     "@supabase/ssr": "latest",
     "@supabase/supabase-js": "latest",
+    "flag-icons": "^7.5.0",
     "lucide-react": "latest",
     "next": "latest",
     "react": "latest",
