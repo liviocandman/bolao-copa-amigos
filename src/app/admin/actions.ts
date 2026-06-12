@@ -3,16 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { requireProfile } from "@/lib/auth";
 import { parseDatetimeLocal } from "@/lib/dates";
+import { isMatchPhase, type MatchPhase } from "@/lib/phases";
 import { createClient } from "@/lib/supabase/server";
 
 export type AdminMatchActionState = {
   ok: boolean;
   message: string;
-};
-
-export const initialAdminMatchState: AdminMatchActionState = {
-  ok: false,
-  message: ""
 };
 
 function getText(formData: FormData, field: string) {
@@ -61,6 +57,16 @@ function getStatus(formData: FormData): "scheduled" | "finished" {
   return status;
 }
 
+function getPhase(formData: FormData): MatchPhase {
+  const phase = getText(formData, "phase");
+
+  if (!isMatchPhase(phase)) {
+    throw new Error("Fase invalida.");
+  }
+
+  return phase;
+}
+
 function translateAdminError(message: string) {
   if (message.includes("finished_match_requires_score")) {
     return "Informe o placar antes de finalizar o jogo.";
@@ -73,7 +79,7 @@ function buildPayload(formData: FormData) {
   const startsAt = parseDatetimeLocal(getText(formData, "starts_at"));
 
   return {
-    phase: getText(formData, "phase"),
+    phase: getPhase(formData),
     team_a: getText(formData, "team_a"),
     team_b: getText(formData, "team_b"),
     starts_at: startsAt,
@@ -114,6 +120,7 @@ export async function createMatchAction(
   revalidatePath("/admin");
   revalidatePath("/palpites");
   revalidatePath("/ranking");
+  revalidatePath("/tabela");
 
   return { ok: true, message: "Jogo criado." };
 }
@@ -154,6 +161,7 @@ export async function updateMatchAction(
   revalidatePath("/admin");
   revalidatePath("/palpites");
   revalidatePath("/ranking");
+  revalidatePath("/tabela");
 
   return { ok: true, message: "Jogo atualizado." };
 }

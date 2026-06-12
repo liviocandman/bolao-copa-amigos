@@ -83,7 +83,6 @@ export function GroupStandingsTable({ standings }: GroupStandingsTableProps) {
           </tbody>
         </table>
       </div>
-
     </section>
   );
 }

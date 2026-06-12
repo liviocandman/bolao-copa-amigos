@@ -1,12 +1,20 @@
 import Link from "next/link";
-import { LogOut, ShieldCheck, Trophy, ClipboardList, BookOpen } from "lucide-react";
+import {
+  BookOpen,
+  ClipboardList,
+  ListOrdered,
+  LogOut,
+  ShieldCheck,
+  Trophy,
+} from "lucide-react";
 import { getCurrentProfile } from "@/lib/auth";
 import { signOutAction } from "@/app/actions";
 
 const links = [
   { href: "/palpites", label: "Palpites", icon: ClipboardList },
   { href: "/ranking", label: "Ranking", icon: Trophy },
-  { href: "/regras", label: "Regras", icon: BookOpen }
+  { href: "/tabela", label: "Tabela", icon: ListOrdered },
+  { href: "/regras", label: "Regras", icon: BookOpen },
 ];
 
 export async function Nav() {

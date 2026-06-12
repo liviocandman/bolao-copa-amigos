@@ -4,10 +4,11 @@ import { useActionState } from "react";
 import { Save } from "lucide-react";
 import {
   createMatchAction,
-  initialAdminMatchState,
   updateMatchAction
 } from "@/app/admin/actions";
+import type { AdminMatchActionState } from "@/app/admin/actions";
 import { toDatetimeLocalValue } from "@/lib/dates";
+import { MATCH_PHASES } from "@/lib/phases";
 import type { Match } from "@/types/domain";
 
 type AdminMatchFormProps = {
@@ -15,6 +16,10 @@ type AdminMatchFormProps = {
 };
 
 const defaultStartsAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+const initialAdminMatchState: AdminMatchActionState = {
+  ok: false,
+  message: ""
+};
 
 export function AdminMatchForm({ match }: AdminMatchFormProps) {
   const action = match ? updateMatchAction : createMatchAction;
@@ -30,12 +35,18 @@ export function AdminMatchForm({ match }: AdminMatchFormProps) {
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="flex flex-col gap-2">
           <span className="label">Fase</span>
-          <input
+          <select
             className="input"
             name="phase"
-            defaultValue={match?.phase ?? "Grupos"}
+            defaultValue={match?.phase ?? "Grupo A"}
             required
-          />
+          >
+            {MATCH_PHASES.map((phase) => (
+              <option key={phase} value={phase}>
+                {phase}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className="flex flex-col gap-2">
