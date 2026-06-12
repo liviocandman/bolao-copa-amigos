@@ -87,8 +87,3 @@ export async function savePredictionAction(
 
   return { ok: true, message: "Palpite salvo." };
 }
-
-export const initialPredictionState: PredictionActionState = {
-  ok: false,
-  message: ""
-};

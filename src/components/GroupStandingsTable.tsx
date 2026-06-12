@@ -33,21 +33,21 @@ export function GroupStandingsTable({ standings }: GroupStandingsTableProps) {
 
       <div className="overflow-x-auto">
         <table
-          className="w-full min-w-[700px] border-collapse text-left text-sm"
+          className="w-full border-collapse text-left text-sm"
           aria-label={`Classificacao do ${standings.group}`}
         >
           <thead className="bg-field text-xs uppercase tracking-normal text-muted">
             <tr>
-              <th className="w-12 px-3 py-3 text-center">#</th>
-              <th className="px-3 py-3">Selecao</th>
+              <th className="w-10 px-2 py-3 text-center">#</th>
+              <th className="px-2 py-3">Selecao</th>
               <th className="px-2 py-3 text-right">Pts</th>
               <th className="px-2 py-3 text-right">J</th>
-              <th className="px-2 py-3 text-right">V</th>
-              <th className="px-2 py-3 text-right">E</th>
-              <th className="px-2 py-3 text-right">D</th>
-              <th className="px-2 py-3 text-right">GP</th>
-              <th className="px-2 py-3 text-right">GC</th>
-              <th className="px-3 py-3 text-right">SG</th>
+              <th className="hidden sm:table-cell px-2 py-3 text-right">V</th>
+              <th className="hidden sm:table-cell px-2 py-3 text-right">E</th>
+              <th className="hidden sm:table-cell px-2 py-3 text-right">D</th>
+              <th className="hidden sm:table-cell px-2 py-3 text-right">GP</th>
+              <th className="hidden sm:table-cell px-2 py-3 text-right">GC</th>
+              <th className="px-2 py-3 text-right">SG</th>
             </tr>
           </thead>
           <tbody>
@@ -56,13 +56,13 @@ export function GroupStandingsTable({ standings }: GroupStandingsTableProps) {
                 key={row.team}
                 className={`border-t border-line ${positionClass(row.position)}`}
               >
-                <td className="px-3 py-3 text-center font-bold text-muted">
+                <td className="px-2 py-3 text-center font-bold text-muted">
                   {row.position}
                 </td>
-                <td className="px-3 py-3 font-semibold text-ink">
+                <td className="px-2 py-3 font-semibold text-ink">
                   <TeamName
                     team={row.team}
-                    className="max-w-[220px]"
+                    className="max-w-[200px]"
                     nameClassName="truncate"
                   />
                 </td>
@@ -70,12 +70,12 @@ export function GroupStandingsTable({ standings }: GroupStandingsTableProps) {
                   {row.points}
                 </td>
                 <td className="px-2 py-3 text-right">{row.played}</td>
-                <td className="px-2 py-3 text-right">{row.wins}</td>
-                <td className="px-2 py-3 text-right">{row.draws}</td>
-                <td className="px-2 py-3 text-right">{row.losses}</td>
-                <td className="px-2 py-3 text-right">{row.goalsFor}</td>
-                <td className="px-2 py-3 text-right">{row.goalsAgainst}</td>
-                <td className="px-3 py-3 text-right font-semibold">
+                <td className="hidden sm:table-cell px-2 py-3 text-right">{row.wins}</td>
+                <td className="hidden sm:table-cell px-2 py-3 text-right">{row.draws}</td>
+                <td className="hidden sm:table-cell px-2 py-3 text-right">{row.losses}</td>
+                <td className="hidden sm:table-cell px-2 py-3 text-right">{row.goalsFor}</td>
+                <td className="hidden sm:table-cell px-2 py-3 text-right">{row.goalsAgainst}</td>
+                <td className="px-2 py-3 text-right font-semibold">
                   {formatGoalDifference(row.goalDifference)}
                 </td>
               </tr>

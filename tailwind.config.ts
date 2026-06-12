@@ -7,7 +7,7 @@ const config: Config = {
       colors: {
         field: "#f7f8f3",
         ink: "#17211b",
-        muted: "#66736a",
+        muted: "#47554b",
         line: "#dfe5dc",
         canary: "#f6c445",
         pitch: "#1f7a4f",

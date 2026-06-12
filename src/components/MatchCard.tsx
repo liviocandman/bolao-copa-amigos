@@ -53,17 +53,17 @@ export function MatchCard({ match }: MatchCardProps) {
         </span>
       </div>
 
-      <div className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+      <div className="mt-4 grid grid-cols-3 gap-2 text-center text-sm border-t border-line/60 pt-3 sm:text-left sm:gap-3">
         <div>
-          <p className="label">Seu palpite</p>
-          <p className="mt-1 text-lg font-bold text-ink">
+          <p className="label text-[10px] sm:text-xs">Seu palpite</p>
+          <p className="mt-0.5 text-base font-bold text-ink sm:text-lg sm:mt-1">
             {prediction ? `${prediction.guess_a} x ${prediction.guess_b}` : "-"}
           </p>
         </div>
 
         <div>
-          <p className="label">Placar oficial</p>
-          <p className="mt-1 text-lg font-bold text-ink">
+          <p className="label text-[10px] sm:text-xs">Oficial</p>
+          <p className="mt-0.5 text-base font-bold text-ink sm:text-lg sm:mt-1">
             {match.status === "finished"
               ? `${match.score_a} x ${match.score_b}`
               : "-"}
@@ -71,8 +71,8 @@ export function MatchCard({ match }: MatchCardProps) {
         </div>
 
         <div>
-          <p className="label">Pontos</p>
-          <p className="mt-1 text-lg font-bold text-ink">
+          <p className="label text-[10px] sm:text-xs">Pontos</p>
+          <p className="mt-0.5 text-base font-bold text-ink sm:text-lg sm:mt-1">
             {match.status === "finished" ? prediction?.points ?? 0 : "-"}
           </p>
         </div>
@@ -87,10 +87,10 @@ export function MatchCard({ match }: MatchCardProps) {
           defaultGuessB={prediction?.guess_b}
         />
       ) : (
-        <p className="mt-4 text-sm text-muted">
+        <p className="mt-3 border-t border-line/60 pt-3 text-sm text-muted text-center sm:text-left">
           {prediction
             ? "Palpite registrado."
-            : "Voce nao registrou palpite para este jogo."}
+            : "Você não registrou palpite para este jogo."}
         </p>
       )}
     </article>
