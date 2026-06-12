@@ -23,7 +23,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     <main className="page-shell max-w-2xl">
       <section className="page-title">
         <h1>Entrar no bolao</h1>
-        <p>Entre com Google usando um email autorizado.</p>
+        <p>Entre com Google para acessar o bolao.</p>
       </section>
 
       {!configured || params?.config === "missing" ? (
@@ -35,15 +35,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
       {params?.erro === "auth" ? (
         <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
-          Nao foi possivel concluir o login. Confirme se o provedor esta ativo
-          e se o email esta autorizado.
+          Nao foi possivel concluir o login. Confirme se o provedor esta ativo.
         </div>
       ) : null}
 
       {params?.erro === "perfil" ? (
         <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
           Sua conta foi autenticada, mas o perfil do bolao nao foi criado.
-          Confirme a allowlist e aplique as migrations do Supabase.
+          Confirme se as migrations do Supabase foram aplicadas.
         </div>
       ) : null}
 
