@@ -1,12 +1,13 @@
-import { Clock, Lock, Trophy } from "lucide-react";
-import { formatDateTime } from "@/lib/dates";
+import { Clock3, Lock, MapPin, Trophy } from "lucide-react";
+import { formatTime, formatTimeUntil } from "@/lib/dates";
 import { getMatchState, getMatchStateLabel } from "@/lib/match-status";
 import type { MatchWithPrediction } from "@/types/domain";
 import { PredictionForm } from "./PredictionForm";
-import { TeamName } from "./TeamName";
+import { TeamFlag } from "./TeamName";
 
 type MatchCardProps = {
   match: MatchWithPrediction;
+  nowIso?: string;
 };
 
 function badgeClass(state: ReturnType<typeof getMatchState>) {
@@ -21,60 +22,45 @@ function badgeClass(state: ReturnType<typeof getMatchState>) {
   return "border-canary/40 bg-amber-50 text-amber-800";
 }
 
-export function MatchCard({ match }: MatchCardProps) {
-  const state = getMatchState(match);
+export function MatchCard({ match, nowIso }: MatchCardProps) {
+  const now = nowIso ? new Date(nowIso) : new Date();
+  const state = getMatchState(match, now);
   const prediction = match.prediction;
+  const location = [match.venue, match.city].filter(Boolean).join(" · ");
 
   return (
-    <article className="card">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-normal text-muted">
-            {match.phase} · peso x{match.multiplier}
-          </p>
-          <h2 className="mt-2 flex flex-wrap items-center gap-2 text-xl font-bold text-ink">
-            <TeamName team={match.team_a} />
-            <span className="text-muted">x</span>
-            <TeamName team={match.team_b} />
-          </h2>
-          <p className="mt-2 flex items-center gap-2 text-sm text-muted">
-            <Clock size={15} aria-hidden="true" />
-            {formatDateTime(match.starts_at)}
-          </p>
-        </div>
+    <article className="card overflow-hidden p-0">
+      <div className="p-4 pb-3 sm:p-5 sm:pb-4">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-wide text-muted">
+              {match.phase} · peso x{match.multiplier}
+            </p>
+            <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-ink">
+              <Clock3 size={16} className="text-pitch" aria-hidden="true" />
+              {formatTime(match.starts_at)}
+              {state === "open" ? (
+                <span className="font-normal text-muted">
+                  · {formatTimeUntil(match.starts_at, now)}
+                </span>
+              ) : null}
+            </p>
+            {location ? (
+              <p className="mt-1.5 flex items-center gap-2 truncate text-xs text-muted">
+                <MapPin size={14} aria-hidden="true" />
+                {location}
+              </p>
+            ) : null}
+          </div>
 
-        <span className={`badge ${badgeClass(state)}`}>
-          {state === "open" ? null : state === "locked" ? (
-            <Lock size={13} className="mr-1.5" aria-hidden="true" />
-          ) : (
-            <Trophy size={13} className="mr-1.5" aria-hidden="true" />
-          )}
-          {getMatchStateLabel(state)}
-        </span>
-      </div>
-
-      <div className="mt-4 grid grid-cols-3 gap-2 text-center text-sm border-t border-line/60 pt-3 sm:text-left sm:gap-3">
-        <div>
-          <p className="label text-[10px] sm:text-xs">Seu palpite</p>
-          <p className="mt-0.5 text-base font-bold text-ink sm:text-lg sm:mt-1">
-            {prediction ? `${prediction.guess_a} x ${prediction.guess_b}` : "-"}
-          </p>
-        </div>
-
-        <div>
-          <p className="label text-[10px] sm:text-xs">Oficial</p>
-          <p className="mt-0.5 text-base font-bold text-ink sm:text-lg sm:mt-1">
-            {match.status === "finished"
-              ? `${match.score_a} x ${match.score_b}`
-              : "-"}
-          </p>
-        </div>
-
-        <div>
-          <p className="label text-[10px] sm:text-xs">Pontos</p>
-          <p className="mt-0.5 text-base font-bold text-ink sm:text-lg sm:mt-1">
-            {match.status === "finished" ? prediction?.points ?? 0 : "-"}
-          </p>
+          <span className={`badge shrink-0 ${badgeClass(state)}`}>
+            {state === "open" ? null : state === "locked" ? (
+              <Lock size={13} className="mr-1.5" aria-hidden="true" />
+            ) : (
+              <Trophy size={13} className="mr-1.5" aria-hidden="true" />
+            )}
+            {getMatchStateLabel(state)}
+          </span>
         </div>
       </div>
 
@@ -87,12 +73,55 @@ export function MatchCard({ match }: MatchCardProps) {
           defaultGuessB={prediction?.guess_b}
         />
       ) : (
-        <p className="mt-3 border-t border-line/60 pt-3 text-sm text-muted text-center sm:text-left">
-          {prediction
-            ? "Palpite registrado."
-            : "Você não registrou palpite para este jogo."}
-        </p>
+        <div className="border-t border-line/70 bg-white/60 p-4 sm:p-5">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+            <TeamDisplay team={match.team_a} />
+            <div className="min-w-[72px] text-center">
+              <p className="text-2xl font-black tracking-tight text-ink">
+                {match.status === "finished"
+                  ? `${match.score_a} × ${match.score_b}`
+                  : "×"}
+              </p>
+              <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-muted">
+                {match.status === "finished" ? "Oficial" : "Partida"}
+              </p>
+            </div>
+            <TeamDisplay team={match.team_b} />
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line/70 pt-3 text-center">
+            <div className="rounded-md bg-field px-3 py-2">
+              <p className="label">Seu palpite</p>
+              <p className="mt-1 text-lg font-black text-ink">
+                {prediction ? `${prediction.guess_a} × ${prediction.guess_b}` : "—"}
+              </p>
+            </div>
+            <div className="rounded-md bg-field px-3 py-2">
+              <p className="label">Pontos</p>
+              <p className="mt-1 text-lg font-black text-ink">
+                {match.status === "finished" ? prediction?.points ?? 0 : "—"}
+              </p>
+            </div>
+          </div>
+
+          {!prediction ? (
+            <p className="mt-3 text-center text-sm text-muted">
+              Você não registrou palpite para este jogo.
+            </p>
+          ) : null}
+        </div>
       )}
     </article>
+  );
+}
+
+function TeamDisplay({ team }: { team: string }) {
+  return (
+    <div className="flex min-w-0 flex-col items-center gap-2 text-center">
+      <TeamFlag team={team} className="h-6 w-8" decorative />
+      <span className="w-full break-words text-sm font-bold leading-5 text-ink">
+        {team}
+      </span>
+    </div>
   );
 }

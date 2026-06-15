@@ -40,13 +40,13 @@ export default async function TabelaPage() {
       {hasProvisionalTie ? (
         <p className="rounded-lg border border-line bg-white px-4 py-3 text-xs leading-5 text-muted shadow-sm">
           Empates que dependem de fair play ou ranking FIFA aparecem em ordem
-          alfabetica provisoria.
+          alfabética provisória.
         </p>
       ) : null}
 
       {error ? (
         <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
-          Nao foi possivel carregar a tabela da Copa.
+          Não foi possível carregar a tabela da Copa.
         </div>
       ) : groups.length ? (
         <div className="grid gap-4 xl:grid-cols-2">
@@ -57,7 +57,7 @@ export default async function TabelaPage() {
       ) : (
         <EmptyState
           title="Tabela indisponivel"
-          description="Cadastre os jogos dos grupos para montar a classificacao."
+          description="Cadastre os jogos dos grupos para montar a classificação."
         />
       )}
     </main>

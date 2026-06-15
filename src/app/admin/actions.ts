@@ -72,7 +72,7 @@ function translateAdminError(message: string) {
     return "Informe o placar antes de finalizar o jogo.";
   }
 
-  return "Nao foi possivel salvar o jogo.";
+  return "Não foi possível salvar o jogo.";
 }
 
 function buildPayload(formData: FormData) {

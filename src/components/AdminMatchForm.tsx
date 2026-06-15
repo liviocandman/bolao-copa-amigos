@@ -133,7 +133,11 @@ export function AdminMatchForm({ match }: AdminMatchFormProps) {
           </select>
         </label>
 
-        <button className="btn btn-primary self-end" type="submit" disabled={isPending}>
+        <button
+          className="btn btn-primary w-full self-end sm:w-auto"
+          type="submit"
+          disabled={isPending}
+        >
           <Save size={16} aria-hidden="true" />
           {isPending ? "Salvando..." : match ? "Salvar jogo" : "Criar jogo"}
         </button>

@@ -22,8 +22,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <main className="page-shell max-w-2xl">
       <section className="page-title">
-        <h1>Entrar no bolao</h1>
-        <p>Entre com Google para acessar o bolao.</p>
+        <h1>Entrar no bolão</h1>
+        <p>Entre com Google para acessar o bolão.</p>
       </section>
 
       {!configured || params?.config === "missing" ? (
@@ -35,20 +35,20 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
       {params?.erro === "auth" ? (
         <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
-          Nao foi possivel concluir o login. Confirme se o provedor esta ativo.
+          Não foi possível concluir o login. Confirme se o provedor está ativo.
         </div>
       ) : null}
 
       {params?.erro === "perfil" ? (
         <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
-          Sua conta foi autenticada, mas o perfil do bolao nao foi criado.
+          Sua conta foi autenticada, mas o perfil do bolão não foi criado.
           Confirme se as migrations do Supabase foram aplicadas.
         </div>
       ) : null}
 
       {params?.erro === "bloqueado" || profile?.status === "blocked" ? (
         <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
-          Esta conta esta bloqueada para acessar o bolao. Fale com o
+          Esta conta está bloqueada para acessar o bolão. Fale com o
           administrador.
         </div>
       ) : null}

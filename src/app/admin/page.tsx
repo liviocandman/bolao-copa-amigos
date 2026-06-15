@@ -1,4 +1,5 @@
 import { AdminMatchForm } from "@/components/AdminMatchForm";
+import { AdminMatchesManager } from "@/components/AdminMatchesManager";
 import { EmptyState } from "@/components/EmptyState";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -28,14 +29,10 @@ export default async function AdminPage() {
 
         {error ? (
           <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
-            Nao foi possivel carregar os jogos.
+            Não foi possível carregar os jogos.
           </div>
         ) : matches?.length ? (
-          <div className="grid gap-4">
-            {matches.map((match) => (
-              <AdminMatchForm key={match.id} match={match} />
-            ))}
-          </div>
+          <AdminMatchesManager matches={matches} />
         ) : (
           <EmptyState
             title="Nenhum jogo cadastrado"

@@ -22,14 +22,14 @@ export default async function RegrasPage() {
     <main className="page-shell">
       <section className="page-title">
         <h1>Regras</h1>
-        <p>Pontuacao oficial do bolao e criterios de desempate.</p>
+        <p>Pontuação oficial do bolão e critérios de desempate.</p>
       </section>
 
       <section className="grid gap-4 lg:grid-cols-3">
         <article className="card">
           <div className="flex items-center gap-2 text-pitch">
             <Trophy size={20} aria-hidden="true" />
-            <h2 className="text-lg font-bold text-ink">Pontuacao</h2>
+            <h2 className="text-lg font-bold text-ink">Pontuação</h2>
           </div>
           <dl className="mt-4 grid gap-3">
             {scoringRules.map(([label, value]) => (
@@ -65,7 +65,7 @@ export default async function RegrasPage() {
             <li>Maior total de pontos.</li>
             <li>Mais placares cravados.</li>
             <li>Mais resultados certos.</li>
-            <li>Nome em ordem alfabetica.</li>
+            <li>Nome em ordem alfabética.</li>
           </ol>
         </article>
       </section>
