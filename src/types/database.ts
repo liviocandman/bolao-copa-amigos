@@ -34,6 +34,7 @@ export type Database = {
           avatar_url: string | null;
           email: string;
           role: "user" | "admin";
+          status: "active" | "blocked";
           created_at: string;
         };
         Insert: {
@@ -42,6 +43,7 @@ export type Database = {
           avatar_url?: string | null;
           email: string;
           role?: "user" | "admin";
+          status?: "active" | "blocked";
           created_at?: string;
         };
         Update: {
@@ -50,6 +52,7 @@ export type Database = {
           avatar_url?: string | null;
           email?: string;
           role?: "user" | "admin";
+          status?: "active" | "blocked";
           created_at?: string;
         };
         Relationships: [];

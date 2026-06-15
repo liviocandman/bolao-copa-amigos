@@ -1,5 +1,7 @@
 # Bolao Copa Amigos
 
+[![CI](https://github.com/liviocandman/bolao-copa-amigos/actions/workflows/ci.yml/badge.svg)](https://github.com/liviocandman/bolao-copa-amigos/actions/workflows/ci.yml)
+
 Aplicacao web para um bolao privado da Copa: participantes fazem palpites por
 placar, o admin cadastra jogos e resultados, e o ranking e calculado
 automaticamente no banco.
@@ -7,6 +9,9 @@ automaticamente no banco.
 O codigo deste repositorio pode ser publico, mas a instancia do app foi pensada
 para uso privado. O acesso dos participantes e controlado por Google Auth,
 allowlist de emails e Row Level Security no Supabase.
+
+Cada instalacao deve usar seu proprio projeto Supabase. Este repositorio nao
+inclui credenciais, dados pessoais de participantes ou configuracao de producao.
 
 ## Funcionalidades
 
@@ -34,8 +39,8 @@ notificacoes, realtime obrigatorio e backup automatizado.
 
 ## Requisitos
 
-- Node.js compativel com a versao usada pelo projeto.
-- pnpm
+- Node.js 20.9 ou superior.
+- pnpm 11.
 - Projeto Supabase com Auth e banco Postgres.
 - Provider Google habilitado no Supabase Auth.
 
@@ -97,6 +102,7 @@ O profile do participante e criado automaticamente no primeiro login autorizado.
 ### Regras De Acesso
 
 - O banco exige provider Google para criar perfil e acessar dados.
+- Perfis com `status = 'blocked'` nao acessam jogos, palpites ou ranking.
 - Todas as tabelas expostas em `public` usam RLS.
 - Usuario comum so pode criar/editar o proprio palpite antes de `starts_at`.
 - Usuario comum nao escreve `points`, `is_exact` ou `is_result`.
@@ -119,6 +125,9 @@ node scripts/generate-world-cup-2026-csv.mjs
 
 Revise os dados antes de importar em producao.
 
+Consulte [data/world-cup-2026-matches.md](./data/world-cup-2026-matches.md)
+para origem, campos e observacoes sobre a geracao.
+
 ## Deploy
 
 O deploy recomendado e em uma plataforma compativel com Next.js, como Vercel.
@@ -132,6 +141,10 @@ Checklist minimo:
 - Aplicar todas as migrations no Supabase de producao.
 - Inserir os emails autorizados em `allowed_emails`.
 - Rodar `pnpm lint`, `pnpm type-check`, `pnpm test` e `pnpm build`.
+
+O workflow de CI e as protecoes recomendadas estao documentados em
+[docs/ci.md](./docs/ci.md). Deploy e migrations remotas ficam com as integracoes
+da Vercel e do Supabase.
 
 ## Estrutura
 
@@ -160,6 +173,13 @@ Antes de publicar uma nova versao:
 - confira que nao ha segredos commitados;
 - mantenha `.env` fora do Git;
 - valide o fluxo de login com uma conta autorizada e uma nao autorizada.
+
+Os procedimentos de bloqueio, suspensao de cadastros, rate limiting, Advisors e
+monitoramento estao em [docs/security-operations.md](./docs/security-operations.md).
+
+Vulnerabilidades devem ser relatadas de forma privada conforme
+[SECURITY.md](./SECURITY.md). Para contribuir, consulte
+[CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Licenca
 

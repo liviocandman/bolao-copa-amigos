@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { Save } from "lucide-react";
 import { savePredictionAction } from "@/app/palpites/actions";
 import type { PredictionActionState } from "@/app/palpites/actions";
-import { TeamName, TeamFlag } from "./TeamName";
+import { TeamFlag } from "./TeamName";
 
 type PredictionFormProps = {
   matchId: string;
