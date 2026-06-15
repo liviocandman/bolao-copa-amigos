@@ -22,7 +22,7 @@ export default async function RankingPage() {
 
       {error ? (
         <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
-          Nao foi possivel carregar o ranking.
+          Não foi possível carregar o ranking.
         </div>
       ) : rows.length ? (
         <RankingTable rows={rows} />

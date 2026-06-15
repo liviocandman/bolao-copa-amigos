@@ -11,7 +11,7 @@ export type PredictionActionState = {
 
 const initialError = {
   ok: false,
-  message: "Nao foi possivel salvar o palpite."
+  message: "Não foi possível salvar o palpite."
 };
 
 function parseScore(value: FormDataEntryValue | null) {
@@ -26,15 +26,15 @@ function parseScore(value: FormDataEntryValue | null) {
 
 function translatePredictionError(message: string) {
   if (message.includes("prediction_locked")) {
-    return "Esse jogo ja comecou. O palpite esta travado.";
+    return "Esse jogo já começou. O palpite está travado.";
   }
 
   if (message.includes("prediction_points_are_database_managed")) {
-    return "Pontuacao e apuracao sao controladas pelo banco.";
+    return "Pontuação e apuração são controladas pelo banco.";
   }
 
   if (message.includes("prediction_user_must_match_auth_user")) {
-    return "Voce so pode salvar o seu proprio palpite.";
+    return "Você só pode salvar o seu próprio palpite.";
   }
 
   return initialError.message;
@@ -48,7 +48,7 @@ export async function savePredictionAction(
   const matchId = String(formData.get("match_id") ?? "");
 
   if (!matchId) {
-    return { ok: false, message: "Jogo invalido." };
+    return { ok: false, message: "Jogo inválido." };
   }
 
   let guessA: number;

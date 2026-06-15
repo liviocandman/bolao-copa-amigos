@@ -4,8 +4,8 @@ import "./globals.css";
 import { Nav } from "@/components/Nav";
 
 export const metadata: Metadata = {
-  title: "Bolao Copa Amigos",
-  description: "MVP privado de palpites da Copa."
+  title: "Bolão Copa Amigos",
+  description: "Bolão privado de palpites da Copa."
 };
 
 export const dynamic = "force-dynamic";

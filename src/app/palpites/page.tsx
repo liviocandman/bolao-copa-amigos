@@ -1,5 +1,5 @@
 import { EmptyState } from "@/components/EmptyState";
-import { MatchCard } from "@/components/MatchCard";
+import { PredictionsDashboard } from "@/components/PredictionsDashboard";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { MatchWithPrediction } from "@/types/domain";
@@ -12,6 +12,7 @@ type PalpitesPageProps = {
 
 export default async function PalpitesPage({ searchParams }: PalpitesPageProps) {
   const params = await searchParams;
+  const nowIso = new Date().toISOString();
   const profile = await requireProfile();
   const supabase = await createClient();
 
@@ -43,20 +44,16 @@ export default async function PalpitesPage({ searchParams }: PalpitesPageProps) 
 
       {params?.erro === "admin" ? (
         <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
-          Area admin restrita.
+          Área admin restrita.
         </div>
       ) : null}
 
       {matchesError ? (
         <div className="rounded-lg border border-coral/30 bg-red-50 p-4 text-sm font-medium text-coral">
-          Nao foi possivel carregar os jogos.
+          Não foi possível carregar os jogos.
         </div>
       ) : rows.length ? (
-        <section className="grid gap-4 lg:grid-cols-2">
-          {rows.map((match) => (
-            <MatchCard key={match.id} match={match} />
-          ))}
-        </section>
+        <PredictionsDashboard matches={rows} nowIso={nowIso} />
       ) : (
         <EmptyState
           title="Nenhum jogo cadastrado"

@@ -31,7 +31,7 @@ export function LoginForm({ disabled = false }: LoginFormProps) {
     if (error) {
       setGoogleLoading(false);
       setGoogleError(
-        "Nao foi possivel abrir o login com Google. Tente de novo."
+        "Não foi possível abrir o login com Google. Tente de novo."
       );
     }
   }
@@ -39,7 +39,7 @@ export function LoginForm({ disabled = false }: LoginFormProps) {
   return (
     <div className="card flex flex-col gap-5">
       <button
-        className="btn btn-primary"
+        className="btn btn-primary w-full"
         type="button"
         onClick={handleGoogleLogin}
         disabled={disabled || googleLoading}

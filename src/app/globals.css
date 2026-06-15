@@ -20,9 +20,13 @@ body {
     #f7f8f3;
   color: #17211b;
   font-family:
-    Arial,
-    Helvetica,
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
     sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 input,
@@ -31,9 +35,17 @@ button {
   font: inherit;
 }
 
+button,
+a,
+input,
+select {
+  @apply focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ocean/20;
+}
+
 @layer components {
   .page-shell {
-    @apply mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 pb-24 sm:px-6 sm:pb-8 lg:px-8;
+    @apply mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-5 sm:gap-6 sm:px-6 sm:py-6 lg:px-8;
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 
   .page-title {
@@ -49,11 +61,11 @@ button {
   }
 
   .card {
-    @apply rounded-lg border border-line bg-gradient-to-br from-white to-emerald-50/20 p-4 shadow-sm;
+    @apply rounded-xl border border-line bg-gradient-to-br from-white to-emerald-50/20 p-4 shadow-sm;
   }
 
   .input {
-    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink outline-none ring-ocean/20 transition focus:border-ocean focus:ring-4;
+    @apply min-h-11 w-full rounded-md border border-line bg-white px-3 py-2 text-base text-ink outline-none ring-ocean/20 transition focus:border-ocean focus:ring-4 sm:text-sm;
   }
 
   .label {
@@ -61,7 +73,7 @@ button {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-transparent px-3 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-transparent px-4 py-2 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-primary {
@@ -74,5 +86,48 @@ button {
 
   .badge {
     @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .score-input {
+    @apply h-11 w-11 rounded-md border border-line bg-white text-center text-lg font-black text-ink outline-none ring-ocean/10 transition focus:border-pitch focus:ring-4 sm:h-12 sm:w-14 sm:text-xl;
+  }
+
+  .filter-chip {
+    @apply inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-bold text-muted shadow-sm transition hover:border-emerald-300 hover:text-pitch;
+  }
+
+  .filter-chip-active {
+    @apply border-pitch bg-pitch text-white shadow-none hover:border-pitch hover:text-white;
+  }
+
+  .filter-count {
+    @apply inline-flex min-w-6 items-center justify-center rounded-full bg-field px-1.5 py-0.5 text-xs text-muted;
+  }
+
+  .filter-count-active {
+    @apply bg-white/20 text-white;
+  }
+
+  .nav-link-active {
+    @apply bg-pitch text-white hover:bg-emerald-800;
+  }
+
+  .mobile-tab-bar {
+    @apply fixed bottom-0 left-0 right-0 z-50 border-t border-line bg-white/95 shadow-soft backdrop-blur-md sm:hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .mobile-tab {
+    @apply flex min-w-0 flex-1 flex-col items-center justify-center py-1 text-xs font-semibold transition;
+  }
+
+  .mobile-tab-active {
+    @apply font-bold text-pitch;
+  }
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-bottom: 2rem;
   }
 }
