@@ -15,6 +15,9 @@ create policy "Admins can read profiles"
 on public.profiles for select to authenticated
 using ((select private.is_admin()));
 
+drop view if exists public.ranking;
+drop function if exists private.get_ranking();
+
 create or replace function private.get_ranking()
 returns table (
   user_id uuid,
