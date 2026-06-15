@@ -27,7 +27,6 @@ const filterLabels: Array<{
   value: PredictionFilter;
   label: string;
 }> = [
-  { value: "pending", label: "Pendentes" },
   { value: "today", label: "Hoje" },
   { value: "upcoming", label: "Próximos" },
   { value: "closed", label: "Encerrados" }

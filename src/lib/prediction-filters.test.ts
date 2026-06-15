@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  filterPredictionMatches,
   getDefaultPredictionFilter,
   getPredictionFilterCounts
 } from "./prediction-filters";
@@ -63,20 +62,13 @@ const matches = [
 describe("prediction filters", () => {
   it("counts the useful mobile views", () => {
     expect(getPredictionFilterCounts(matches, now)).toEqual({
-      pending: 2,
       today: 2,
       upcoming: 3,
       closed: 2
     });
   });
 
-  it("shows only open matches without a prediction as pending", () => {
-    expect(
-      filterPredictionMatches(matches, "pending", now).map((match) => match.id)
-    ).toEqual(["pending", "future"]);
-  });
-
-  it("defaults to pending when there is still work to do", () => {
-    expect(getDefaultPredictionFilter(matches, now)).toBe("pending");
+  it("defaults to today when there are matches for the current day", () => {
+    expect(getDefaultPredictionFilter(matches, now)).toBe("today");
   });
 });

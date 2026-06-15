@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Check, Save } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, Save } from "lucide-react";
 import { savePredictionAction } from "@/app/palpites/actions";
 import type { PredictionActionState } from "@/app/palpites/actions";
 import { TeamFlag } from "./TeamName";
@@ -10,6 +10,7 @@ type PredictionFormProps = {
   matchId: string;
   teamA: string;
   teamB: string;
+  hasPrediction?: boolean;
   defaultGuessA?: number;
   defaultGuessB?: number;
 };
@@ -23,6 +24,7 @@ export function PredictionForm({
   matchId,
   teamA,
   teamB,
+  hasPrediction = false,
   defaultGuessA,
   defaultGuessB
 }: PredictionFormProps) {
@@ -30,6 +32,11 @@ export function PredictionForm({
     savePredictionAction,
     initialPredictionState
   );
+  const predictionStatus = state.ok
+    ? "saved"
+    : hasPrediction
+      ? "registered"
+      : "pending";
 
   return (
     <form
@@ -37,6 +44,34 @@ export function PredictionForm({
       className="flex flex-col gap-4 border-t border-line/70 bg-white/60 p-4 sm:p-5"
     >
       <input type="hidden" name="match_id" value={matchId} />
+
+      <div
+        className={
+          predictionStatus === "pending"
+            ? "flex items-start gap-2 rounded-md border border-canary/40 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+            : "flex items-start gap-2 rounded-md border border-pitch/20 bg-emerald-50 px-3 py-2 text-sm text-pitch"
+        }
+      >
+        {predictionStatus === "pending" ? (
+          <AlertCircle size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
+        ) : (
+          <CheckCircle2 size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
+        )}
+        <span>
+          <strong className="font-bold">
+            {predictionStatus === "saved"
+              ? "Palpite salvo"
+              : predictionStatus === "registered"
+                ? "Palpite registrado"
+                : "Palpite pendente"}
+          </strong>
+          <span className="block text-xs leading-5">
+            {predictionStatus === "pending"
+              ? "Preencha o placar antes do início do jogo."
+              : "Você ainda pode editar até o jogo começar."}
+          </span>
+        </span>
+      </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
         <div className="flex min-w-0 flex-col items-center gap-2 text-center">

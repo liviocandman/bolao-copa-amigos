@@ -2,7 +2,7 @@ import { getLocalDateKey } from "@/lib/dates";
 import { getMatchState } from "@/lib/match-status";
 import type { MatchWithPrediction } from "@/types/domain";
 
-export type PredictionFilter = "pending" | "today" | "upcoming" | "closed";
+export type PredictionFilter = "today" | "upcoming" | "closed";
 
 export function filterPredictionMatches(
   matches: MatchWithPrediction[],
@@ -13,10 +13,6 @@ export function filterPredictionMatches(
 
   return matches.filter((match) => {
     const state = getMatchState(match, now);
-
-    if (filter === "pending") {
-      return state === "open" && !match.prediction;
-    }
 
     if (filter === "today") {
       return getLocalDateKey(match.starts_at) === todayKey;
@@ -35,7 +31,6 @@ export function getPredictionFilterCounts(
   now = new Date()
 ) {
   return {
-    pending: filterPredictionMatches(matches, "pending", now).length,
     today: filterPredictionMatches(matches, "today", now).length,
     upcoming: filterPredictionMatches(matches, "upcoming", now).length,
     closed: filterPredictionMatches(matches, "closed", now).length
@@ -48,7 +43,6 @@ export function getDefaultPredictionFilter(
 ): PredictionFilter {
   const counts = getPredictionFilterCounts(matches, now);
 
-  if (counts.pending > 0) return "pending";
   if (counts.today > 0) return "today";
   if (counts.upcoming > 0) return "upcoming";
 

@@ -1,4 +1,4 @@
-import { Clock3, Lock, MapPin, Trophy } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock3, Lock, MapPin, Trophy } from "lucide-react";
 import { formatTime, formatTimeUntil } from "@/lib/dates";
 import { getMatchState, getMatchStateLabel } from "@/lib/match-status";
 import type { MatchWithPrediction } from "@/types/domain";
@@ -69,11 +69,14 @@ export function MatchCard({ match, nowIso }: MatchCardProps) {
           matchId={match.id}
           teamA={match.team_a}
           teamB={match.team_b}
+          hasPrediction={Boolean(prediction)}
           defaultGuessA={prediction?.guess_a}
           defaultGuessB={prediction?.guess_b}
         />
       ) : (
         <div className="border-t border-line/70 bg-white/60 p-4 sm:p-5">
+          <PredictionStatusNotice hasPrediction={Boolean(prediction)} />
+
           <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
             <TeamDisplay team={match.team_a} />
             <div className="min-w-[72px] text-center">
@@ -88,6 +91,12 @@ export function MatchCard({ match, nowIso }: MatchCardProps) {
             </div>
             <TeamDisplay team={match.team_b} />
           </div>
+
+          <p className="mt-3 rounded-md bg-field px-3 py-2 text-center text-xs font-semibold text-muted">
+            {match.status === "finished"
+              ? "Resultado oficial registrado"
+              : "Aguardando resultado oficial"}
+          </p>
 
           <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line/70 pt-3 text-center">
             <div className="rounded-md bg-field px-3 py-2">
@@ -112,6 +121,25 @@ export function MatchCard({ match, nowIso }: MatchCardProps) {
         </div>
       )}
     </article>
+  );
+}
+
+function PredictionStatusNotice({ hasPrediction }: { hasPrediction: boolean }) {
+  return (
+    <div
+      className={
+        hasPrediction
+          ? "mb-4 flex items-center justify-center gap-2 rounded-md border border-pitch/20 bg-emerald-50 px-3 py-2 text-sm font-bold text-pitch"
+          : "mb-4 flex items-center justify-center gap-2 rounded-md border border-canary/40 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800"
+      }
+    >
+      {hasPrediction ? (
+        <CheckCircle2 size={17} aria-hidden="true" />
+      ) : (
+        <AlertCircle size={17} aria-hidden="true" />
+      )}
+      {hasPrediction ? "Palpite registrado" : "Palpite pendente"}
+    </div>
   );
 }
 
