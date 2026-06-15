@@ -1,11 +1,9 @@
 import { EmptyState } from "@/components/EmptyState";
 import { RankingTable } from "@/components/RankingTable";
-import { requireProfile } from "@/lib/auth";
 import { sortRankingRows } from "@/lib/ranking";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function RankingPage() {
-  await requireProfile();
   const supabase = await createClient();
   const { data, error } = await supabase.from("ranking").select("*");
   const rows = sortRankingRows(data ?? []);

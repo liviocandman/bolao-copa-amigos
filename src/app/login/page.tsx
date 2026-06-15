@@ -23,7 +23,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     <main className="page-shell max-w-2xl">
       <section className="page-title">
         <h1>Entrar no bolão</h1>
-        <p>Entre com Google para acessar o bolão.</p>
+        <p>Entre com Google para salvar e acompanhar seus palpites.</p>
       </section>
 
       {!configured || params?.config === "missing" ? (

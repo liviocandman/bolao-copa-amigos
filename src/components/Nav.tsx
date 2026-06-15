@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LogOut } from "lucide-react";
+import { LogIn, LogOut } from "lucide-react";
 import { signOutAction } from "@/app/actions";
 import { NavLinks } from "@/components/NavLinks";
 import { getCurrentProfile } from "@/lib/auth";
 
 export async function Nav() {
   const profile = await getCurrentProfile();
+  const activeProfile = profile?.status === "active" ? profile : null;
 
   return (
     <>
@@ -27,10 +28,10 @@ export async function Nav() {
               </span>
             </Link>
 
-            {profile ? (
+            {activeProfile ? (
               <div className="flex items-center gap-3">
                 <span className="hidden text-sm text-muted sm:inline">
-                  {profile.name}
+                  {activeProfile.name}
                 </span>
                 <form action={signOutAction}>
                   <button
@@ -44,18 +45,25 @@ export async function Nav() {
                   </button>
                 </form>
               </div>
-            ) : null}
+            ) : (
+              <Link href="/login" className="btn btn-primary">
+                <LogIn size={16} aria-hidden="true" />
+                Entrar
+              </Link>
+            )}
           </div>
 
-          {profile ? (
-            <NavLinks isAdmin={profile.role === "admin"} variant="desktop" />
-          ) : null}
+          <NavLinks
+            isAdmin={activeProfile?.role === "admin"}
+            variant="desktop"
+          />
         </div>
       </header>
 
-      {profile ? (
-        <NavLinks isAdmin={profile.role === "admin"} variant="mobile" />
-      ) : null}
+      <NavLinks
+        isAdmin={activeProfile?.role === "admin"}
+        variant="mobile"
+      />
     </>
   );
 }

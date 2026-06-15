@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { CalendarDays, CheckCircle2, Clock3 } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3, LogIn } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
 import { MatchCard } from "@/components/MatchCard";
 import {
@@ -21,6 +22,7 @@ import type { MatchWithPrediction } from "@/types/domain";
 type PredictionsDashboardProps = {
   matches: MatchWithPrediction[];
   nowIso: string;
+  canSavePredictions: boolean;
 };
 
 const filterLabels: Array<{
@@ -34,7 +36,8 @@ const filterLabels: Array<{
 
 export function PredictionsDashboard({
   matches,
-  nowIso
+  nowIso,
+  canSavePredictions
 }: PredictionsDashboardProps) {
   const now = useMemo(() => new Date(nowIso), [nowIso]);
   const counts = useMemo(
@@ -75,32 +78,51 @@ export function PredictionsDashboard({
     <div className="flex flex-col gap-5">
       <section className="card overflow-hidden p-0" aria-label="Resumo dos palpites">
         <div className="grid gap-4 p-4 sm:grid-cols-[1fr_auto] sm:items-center sm:p-5">
-          <div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-pitch">
-              <CheckCircle2 size={18} aria-hidden="true" />
-              {completedOpenMatches} de {openMatches.length} próximos jogos preenchidos
-            </div>
-            <div
-              className="mt-3 h-2 overflow-hidden rounded-full bg-emerald-100"
-              role="progressbar"
-              aria-label="Progresso dos palpites"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={progress}
-            >
+          {canSavePredictions ? (
+            <div>
+              <div className="flex items-center gap-2 text-sm font-semibold text-pitch">
+                <CheckCircle2 size={18} aria-hidden="true" />
+                {completedOpenMatches} de {openMatches.length} próximos jogos preenchidos
+              </div>
               <div
-                className="h-full rounded-full bg-pitch transition-[width]"
-                style={{ width: `${progress}%` }}
-              />
+                className="mt-3 h-2 overflow-hidden rounded-full bg-emerald-100"
+                role="progressbar"
+                aria-label="Progresso dos palpites"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progress}
+              >
+                <div
+                  className="h-full rounded-full bg-pitch transition-[width]"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
             </div>
-          </div>
+          ) : (
+            <div>
+              <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <LogIn size={18} className="text-pitch" aria-hidden="true" />
+                Faça login para salvar seus palpites
+              </div>
+              <p className="mt-1 text-sm text-muted">
+                Você pode consultar todos os jogos antes de entrar.
+              </p>
+            </div>
+          )}
 
-          <div className="flex items-center gap-2 rounded-md bg-field px-3 py-2 text-sm text-muted">
-            <Clock3 size={16} aria-hidden="true" />
-            {nextOpenMatch
-              ? formatTimeUntil(nextOpenMatch.starts_at, now)
-              : "Todos os palpites encerrados"}
-          </div>
+          {canSavePredictions ? (
+            <div className="flex items-center gap-2 rounded-md bg-field px-3 py-2 text-sm text-muted">
+              <Clock3 size={16} aria-hidden="true" />
+              {nextOpenMatch
+                ? formatTimeUntil(nextOpenMatch.starts_at, now)
+                : "Todos os palpites encerrados"}
+            </div>
+          ) : (
+            <Link href="/login" className="btn btn-primary shrink-0">
+              <LogIn size={16} aria-hidden="true" />
+              Entrar
+            </Link>
+          )}
         </div>
       </section>
 
@@ -141,7 +163,12 @@ export function PredictionsDashboard({
               </div>
               <div className="grid gap-4 lg:grid-cols-2">
                 {group.map((match) => (
-                  <MatchCard key={match.id} match={match} nowIso={nowIso} />
+                  <MatchCard
+                    key={match.id}
+                    match={match}
+                    nowIso={nowIso}
+                    canSavePredictions={canSavePredictions}
+                  />
                 ))}
               </div>
             </section>

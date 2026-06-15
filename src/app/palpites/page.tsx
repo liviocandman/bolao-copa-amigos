@@ -1,6 +1,6 @@
 import { EmptyState } from "@/components/EmptyState";
 import { PredictionsDashboard } from "@/components/PredictionsDashboard";
-import { requireProfile } from "@/lib/auth";
+import { getCurrentProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { MatchWithPrediction } from "@/types/domain";
 
@@ -13,16 +13,22 @@ type PalpitesPageProps = {
 export default async function PalpitesPage({ searchParams }: PalpitesPageProps) {
   const params = await searchParams;
   const nowIso = new Date().toISOString();
-  const profile = await requireProfile();
+  const profile = await getCurrentProfile();
+  const activeProfile = profile?.status === "active" ? profile : null;
   const supabase = await createClient();
 
-  const [{ data: matches, error: matchesError }, { data: predictions }] =
-    await Promise.all([
-      supabase.from("matches").select("*").order("starts_at", {
-        ascending: true
-      }),
-      supabase.from("predictions").select("*").eq("user_id", profile.id)
-    ]);
+  const { data: matches, error: matchesError } = await supabase
+    .from("matches")
+    .select("*")
+    .order("starts_at", { ascending: true });
+  const predictions = activeProfile
+    ? (
+        await supabase
+          .from("predictions")
+          .select("*")
+          .eq("user_id", activeProfile.id)
+      ).data ?? []
+    : [];
 
   const predictionByMatch = new Map(
     (predictions ?? []).map((prediction) => [prediction.match_id, prediction])
@@ -37,8 +43,9 @@ export default async function PalpitesPage({ searchParams }: PalpitesPageProps) 
       <section className="page-title">
         <h1>Palpites</h1>
         <p>
-          Bem-vindo, {profile.name}. Palpites ficam abertos ate o inicio de
-          cada partida.
+          {activeProfile
+            ? `Bem-vindo, ${activeProfile.name}. Palpites ficam abertos até o início de cada partida.`
+            : "Explore os jogos e faça login para salvar seus palpites."}
         </p>
       </section>
 
@@ -53,7 +60,11 @@ export default async function PalpitesPage({ searchParams }: PalpitesPageProps) 
           Não foi possível carregar os jogos.
         </div>
       ) : rows.length ? (
-        <PredictionsDashboard matches={rows} nowIso={nowIso} />
+        <PredictionsDashboard
+          matches={rows}
+          nowIso={nowIso}
+          canSavePredictions={Boolean(activeProfile)}
+        />
       ) : (
         <EmptyState
           title="Nenhum jogo cadastrado"

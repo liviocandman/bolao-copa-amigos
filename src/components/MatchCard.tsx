@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Clock3, Lock, MapPin, Trophy } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock3, Lock, LogIn, MapPin, Trophy } from "lucide-react";
 import { formatTime, formatTimeUntil } from "@/lib/dates";
 import { getMatchState, getMatchStateLabel } from "@/lib/match-status";
 import type { MatchWithPrediction } from "@/types/domain";
@@ -8,6 +8,7 @@ import { TeamFlag } from "./TeamName";
 type MatchCardProps = {
   match: MatchWithPrediction;
   nowIso?: string;
+  canSavePredictions: boolean;
 };
 
 function badgeClass(state: ReturnType<typeof getMatchState>) {
@@ -22,7 +23,7 @@ function badgeClass(state: ReturnType<typeof getMatchState>) {
   return "border-canary/40 bg-amber-50 text-amber-800";
 }
 
-export function MatchCard({ match, nowIso }: MatchCardProps) {
+export function MatchCard({ match, nowIso, canSavePredictions }: MatchCardProps) {
   const now = nowIso ? new Date(nowIso) : new Date();
   const state = getMatchState(match, now);
   const prediction = match.prediction;
@@ -72,10 +73,14 @@ export function MatchCard({ match, nowIso }: MatchCardProps) {
           hasPrediction={Boolean(prediction)}
           defaultGuessA={prediction?.guess_a}
           defaultGuessB={prediction?.guess_b}
+          canSave={canSavePredictions}
         />
       ) : (
         <div className="border-t border-line/70 bg-white/60 p-4 sm:p-5">
-          <PredictionStatusNotice hasPrediction={Boolean(prediction)} />
+          <PredictionStatusNotice
+            hasPrediction={Boolean(prediction)}
+            canSavePredictions={canSavePredictions}
+          />
 
           <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
             <TeamDisplay team={match.team_a} />
@@ -98,25 +103,29 @@ export function MatchCard({ match, nowIso }: MatchCardProps) {
               : "Aguardando resultado oficial"}
           </p>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line/70 pt-3 text-center">
-            <div className="rounded-md bg-field px-3 py-2">
-              <p className="label">Seu palpite</p>
-              <p className="mt-1 text-lg font-black text-ink">
-                {prediction ? `${prediction.guess_a} × ${prediction.guess_b}` : "—"}
-              </p>
-            </div>
-            <div className="rounded-md bg-field px-3 py-2">
-              <p className="label">Pontos</p>
-              <p className="mt-1 text-lg font-black text-ink">
-                {match.status === "finished" ? prediction?.points ?? 0 : "—"}
-              </p>
-            </div>
-          </div>
+          {canSavePredictions ? (
+            <>
+              <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line/70 pt-3 text-center">
+                <div className="rounded-md bg-field px-3 py-2">
+                  <p className="label">Seu palpite</p>
+                  <p className="mt-1 text-lg font-black text-ink">
+                    {prediction ? `${prediction.guess_a} × ${prediction.guess_b}` : "—"}
+                  </p>
+                </div>
+                <div className="rounded-md bg-field px-3 py-2">
+                  <p className="label">Pontos</p>
+                  <p className="mt-1 text-lg font-black text-ink">
+                    {match.status === "finished" ? prediction?.points ?? 0 : "—"}
+                  </p>
+                </div>
+              </div>
 
-          {!prediction ? (
-            <p className="mt-3 text-center text-sm text-muted">
-              Você não registrou palpite para este jogo.
-            </p>
+              {!prediction ? (
+                <p className="mt-3 text-center text-sm text-muted">
+                  Você não registrou palpite para este jogo.
+                </p>
+              ) : null}
+            </>
           ) : null}
         </div>
       )}
@@ -124,7 +133,22 @@ export function MatchCard({ match, nowIso }: MatchCardProps) {
   );
 }
 
-function PredictionStatusNotice({ hasPrediction }: { hasPrediction: boolean }) {
+function PredictionStatusNotice({
+  hasPrediction,
+  canSavePredictions
+}: {
+  hasPrediction: boolean;
+  canSavePredictions: boolean;
+}) {
+  if (!canSavePredictions) {
+    return (
+      <div className="mb-4 flex items-center justify-center gap-2 rounded-md border border-canary/40 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800">
+        <LogIn size={17} aria-hidden="true" />
+        Faça login para acompanhar seus palpites
+      </div>
+    );
+  }
+
   return (
     <div
       className={

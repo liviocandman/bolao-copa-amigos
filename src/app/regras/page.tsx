@@ -1,5 +1,4 @@
 import { Medal, Scale, Trophy } from "lucide-react";
-import { requireProfile } from "@/lib/auth";
 
 const scoringRules = [
   ["Cravou vitoria", "5 pontos"],
@@ -16,8 +15,6 @@ const multipliers = [
 ];
 
 export default async function RegrasPage() {
-  await requireProfile();
-
   return (
     <main className="page-shell">
       <section className="page-title">

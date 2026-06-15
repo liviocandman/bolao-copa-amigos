@@ -2,7 +2,7 @@ begin;
 
 set local search_path = public, extensions, pg_catalog;
 
-select plan(16);
+select plan(18);
 
 insert into public.allowed_emails (email, role)
 values ('admin-security-test@example.com', 'admin');
@@ -185,8 +185,8 @@ set local role authenticated;
 
 select results_eq(
   $$select count(*) from public.matches$$,
-  array[0::bigint],
-  'blocked users cannot read application data directly'
+  array[2::bigint],
+  'blocked users can still read public application data'
 );
 
 select results_eq(
@@ -208,6 +208,22 @@ select throws_ok(
   '42501',
   null,
   'blocked users cannot write through the direct API'
+);
+
+reset role;
+
+set local role anon;
+
+select results_eq(
+  $$select count(*) from public.matches$$,
+  array[2::bigint],
+  'public visitors can read matches'
+);
+
+select results_eq(
+  $$select count(*) from public.ranking$$,
+  array[1::bigint],
+  'public visitors can read the active participant ranking'
 );
 
 reset role;

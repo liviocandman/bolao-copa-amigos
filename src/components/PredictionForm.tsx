@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
-import { AlertCircle, Check, CheckCircle2, Save } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, LogIn, Save } from "lucide-react";
 import { savePredictionAction } from "@/app/palpites/actions";
 import type { PredictionActionState } from "@/app/palpites/actions";
 import { TeamFlag } from "./TeamName";
@@ -13,6 +14,7 @@ type PredictionFormProps = {
   hasPrediction?: boolean;
   defaultGuessA?: number;
   defaultGuessB?: number;
+  canSave: boolean;
 };
 
 const initialPredictionState: PredictionActionState = {
@@ -26,33 +28,39 @@ export function PredictionForm({
   teamB,
   hasPrediction = false,
   defaultGuessA,
-  defaultGuessB
+  defaultGuessB,
+  canSave
 }: PredictionFormProps) {
   const [state, formAction, isPending] = useActionState(
     savePredictionAction,
     initialPredictionState
   );
-  const predictionStatus = state.ok
-    ? "saved"
-    : hasPrediction
-      ? "registered"
-      : "pending";
+  const predictionStatus = !canSave
+    ? "guest"
+    : state.ok
+      ? "saved"
+      : hasPrediction
+        ? "registered"
+        : "pending";
 
   return (
     <form
-      action={formAction}
+      action={canSave ? formAction : undefined}
+      onSubmit={(event) => {
+        if (!canSave) event.preventDefault();
+      }}
       className="flex flex-col gap-4 border-t border-line/70 bg-white/60 p-4 sm:p-5"
     >
       <input type="hidden" name="match_id" value={matchId} />
 
       <div
         className={
-          predictionStatus === "pending"
+          predictionStatus === "pending" || predictionStatus === "guest"
             ? "flex items-start gap-2 rounded-md border border-canary/40 bg-amber-50 px-3 py-2 text-sm text-amber-900"
             : "flex items-start gap-2 rounded-md border border-pitch/20 bg-emerald-50 px-3 py-2 text-sm text-pitch"
         }
       >
-        {predictionStatus === "pending" ? (
+        {predictionStatus === "pending" || predictionStatus === "guest" ? (
           <AlertCircle size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
         ) : (
           <CheckCircle2 size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -63,10 +71,14 @@ export function PredictionForm({
               ? "Palpite salvo"
               : predictionStatus === "registered"
                 ? "Palpite registrado"
-                : "Palpite pendente"}
+                : predictionStatus === "guest"
+                  ? "Faça login para salvar"
+                  : "Palpite pendente"}
           </strong>
           <span className="block text-xs leading-5">
-            {predictionStatus === "pending"
+            {predictionStatus === "guest"
+              ? "O salvamento está disponível apenas para contas cadastradas."
+              : predictionStatus === "pending"
               ? "Preencha o placar antes do início do jogo."
               : "Você ainda pode editar até o jogo começar."}
           </span>
@@ -115,14 +127,21 @@ export function PredictionForm({
         </div>
       </div>
 
-      <button className="btn btn-primary w-full" type="submit" disabled={isPending}>
-        {state.ok ? (
-          <Check size={17} aria-hidden="true" />
-        ) : (
-          <Save size={17} aria-hidden="true" />
-        )}
-        {isPending ? "Salvando..." : state.ok ? "Palpite salvo" : "Salvar palpite"}
-      </button>
+      {canSave ? (
+        <button className="btn btn-primary w-full" type="submit" disabled={isPending}>
+          {state.ok ? (
+            <Check size={17} aria-hidden="true" />
+          ) : (
+            <Save size={17} aria-hidden="true" />
+          )}
+          {isPending ? "Salvando..." : state.ok ? "Palpite salvo" : "Salvar palpite"}
+        </button>
+      ) : (
+        <Link href="/login" className="btn btn-primary w-full">
+          <LogIn size={17} aria-hidden="true" />
+          Faça login para salvar
+        </Link>
+      )}
 
       {state.message ? (
         <p

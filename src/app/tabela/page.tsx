@@ -1,11 +1,9 @@
 import { EmptyState } from "@/components/EmptyState";
 import { GroupStandingsTable } from "@/components/GroupStandingsTable";
-import { requireProfile } from "@/lib/auth";
 import { buildGroupStandings } from "@/lib/standings";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function TabelaPage() {
-  await requireProfile();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("matches")

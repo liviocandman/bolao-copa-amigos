@@ -21,6 +21,9 @@ test-results/
 Thumbs.db
 *.log
 
+# documentation screenshots may contain names, avatars or production data
+docs/images/
+
 # supabase local
 supabase/.branches/
 supabase/.temp/
