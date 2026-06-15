@@ -18,7 +18,7 @@ export async function getCurrentProfile(): Promise<Profile | null> {
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
-    .select("id,name,email,role,created_at,avatar_url")
+    .select("id,name,email,role,status,created_at,avatar_url")
     .eq("id", claimsData.claims.sub)
     .maybeSingle();
 
@@ -38,6 +38,10 @@ export async function requireProfile(options?: { admin?: boolean }) {
 
   if (!profile) {
     redirect("/login");
+  }
+
+  if (profile.status !== "active") {
+    redirect("/login?erro=bloqueado");
   }
 
   if (options?.admin && profile.role !== "admin") {

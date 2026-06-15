@@ -47,7 +47,4 @@ begin
 end;
 $$;
 
-revoke execute on function private.handle_new_user(jsonb) from public, anon, authenticated;
--- Note: the function handle_new_user takes no arguments in the signature definition (returns trigger), 
--- but we revoke execute on handle_new_user() to make sure it's secure.
 revoke execute on function private.handle_new_user() from public, anon, authenticated;

@@ -59,13 +59,20 @@ export async function GET(request: NextRequest) {
 
     const { data: profile, error: profileError } = await supabase
       .from("profiles")
-      .select("id,avatar_url")
+      .select("id,avatar_url,status")
       .eq("id", user.id)
       .maybeSingle();
 
     if (profileError || !profile) {
       await supabase.auth.signOut();
       return NextResponse.redirect(new URL("/login?erro=perfil", requestUrl));
+    }
+
+    if (profile.status !== "active") {
+      await supabase.auth.signOut();
+      return NextResponse.redirect(
+        new URL("/login?erro=bloqueado", requestUrl)
+      );
     }
 
     const avatarUrl = getGoogleAvatarUrl(user.user_metadata);
