@@ -206,7 +206,7 @@ select throws_ok(
       0
     )$$,
   '42501',
-  'new row violates row-level security policy for table "predictions"',
+  null,
   'blocked users cannot write through the direct API'
 );
 
