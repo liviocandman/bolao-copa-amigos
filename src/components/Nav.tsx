@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { signOutAction } from "@/app/actions";
@@ -13,9 +14,14 @@ export async function Nav() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link href="/palpites" className="flex min-h-11 items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-md bg-pitch text-base font-black text-white">
-                B
-              </span>
+              <Image
+                src="/logo-trofeu-copa.jpg"
+                alt=""
+                width={44}
+                height={44}
+                priority
+                className="h-11 w-11 rounded-full border border-canary/40 object-cover shadow-sm ring-2 ring-white"
+              />
               <span className="block text-base font-bold text-ink">
                 Bolão Copa Amigos
               </span>
