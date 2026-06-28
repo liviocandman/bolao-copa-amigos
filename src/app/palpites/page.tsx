@@ -1,6 +1,7 @@
 import { EmptyState } from "@/components/EmptyState";
 import { PredictionsDashboard } from "@/components/PredictionsDashboard";
 import { getCurrentProfile } from "@/lib/auth";
+import { resolveMatchesForDisplay } from "@/lib/knockout";
 import { createClient } from "@/lib/supabase/server";
 import type { MatchWithPrediction } from "@/types/domain";
 
@@ -33,10 +34,12 @@ export default async function PalpitesPage({ searchParams }: PalpitesPageProps) 
   const predictionByMatch = new Map(
     (predictions ?? []).map((prediction) => [prediction.match_id, prediction])
   );
-  const rows: MatchWithPrediction[] = (matches ?? []).map((match) => ({
-    ...match,
-    prediction: predictionByMatch.get(match.id) ?? null
-  }));
+  const rows: MatchWithPrediction[] = resolveMatchesForDisplay(
+    (matches ?? []).map((match) => ({
+      ...match,
+      prediction: predictionByMatch.get(match.id) ?? null
+    }))
+  );
 
   return (
     <main className="page-shell">

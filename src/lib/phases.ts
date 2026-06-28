@@ -25,6 +25,7 @@ export const KNOCKOUT_PHASES = [
 export const MATCH_PHASES = [...GROUP_PHASES, ...KNOCKOUT_PHASES] as const;
 
 export type GroupPhase = (typeof GROUP_PHASES)[number];
+export type KnockoutPhase = (typeof KNOCKOUT_PHASES)[number];
 export type MatchPhase = (typeof MATCH_PHASES)[number];
 
 export function isGroupPhase(phase: string): phase is GroupPhase {
@@ -33,4 +34,8 @@ export function isGroupPhase(phase: string): phase is GroupPhase {
 
 export function isMatchPhase(phase: string): phase is MatchPhase {
   return MATCH_PHASES.includes(phase as MatchPhase);
+}
+
+export function isKnockoutPhase(phase: string): phase is KnockoutPhase {
+  return KNOCKOUT_PHASES.includes(phase as KnockoutPhase);
 }

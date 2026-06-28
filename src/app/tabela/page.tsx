@@ -1,5 +1,7 @@
 import { EmptyState } from "@/components/EmptyState";
 import { GroupStandingsTable } from "@/components/GroupStandingsTable";
+import { KnockoutRounds } from "@/components/KnockoutRounds";
+import { buildKnockoutRounds } from "@/lib/knockout";
 import { buildGroupStandings } from "@/lib/standings";
 import { createClient } from "@/lib/supabase/server";
 
@@ -7,13 +9,13 @@ export default async function TabelaPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("matches")
-    .select("phase, team_a, team_b, score_a, score_b, status")
-    .like("phase", "Grupo %")
+    .select("*")
     .order("phase", { ascending: true })
     .order("starts_at", { ascending: true });
   const groups = buildGroupStandings(data ?? []).filter(
     (group) => group.rows.length > 0
   );
+  const knockoutRounds = buildKnockoutRounds(data ?? []);
   const hasProvisionalTie = groups.some((group) => group.hasProvisionalTie);
 
   return (
@@ -47,11 +49,17 @@ export default async function TabelaPage() {
           Não foi possível carregar a tabela da Copa.
         </div>
       ) : groups.length ? (
-        <div className="grid gap-4 xl:grid-cols-2">
-          {groups.map((group) => (
-            <GroupStandingsTable key={group.group} standings={group} />
-          ))}
-        </div>
+        <>
+          <div className="grid gap-4 xl:grid-cols-2">
+            {groups.map((group) => (
+              <GroupStandingsTable key={group.group} standings={group} />
+            ))}
+          </div>
+
+          {knockoutRounds.length ? (
+            <KnockoutRounds rounds={knockoutRounds} />
+          ) : null}
+        </>
       ) : (
         <EmptyState
           title="Tabela indisponivel"

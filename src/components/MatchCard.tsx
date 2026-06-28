@@ -23,10 +23,21 @@ function badgeClass(state: ReturnType<typeof getMatchState>) {
   return "border-canary/40 bg-amber-50 text-amber-800";
 }
 
+function getPenaltyLabel(match: MatchWithPrediction) {
+  if (match.penalty_score_a === null || match.penalty_score_b === null) {
+    return null;
+  }
+
+  return `Penaltis ${match.penalty_score_a} x ${match.penalty_score_b}`;
+}
+
 export function MatchCard({ match, nowIso, canSavePredictions }: MatchCardProps) {
   const now = nowIso ? new Date(nowIso) : new Date();
   const state = getMatchState(match, now);
   const prediction = match.prediction;
+  const teamA = match.display_team_a ?? match.team_a;
+  const teamB = match.display_team_b ?? match.team_b;
+  const penaltyLabel = getPenaltyLabel(match);
   const location = [match.venue, match.city].filter(Boolean).join(" · ");
 
   return (
@@ -68,8 +79,8 @@ export function MatchCard({ match, nowIso, canSavePredictions }: MatchCardProps)
       {state === "open" ? (
         <PredictionForm
           matchId={match.id}
-          teamA={match.team_a}
-          teamB={match.team_b}
+          teamA={teamA}
+          teamB={teamB}
           hasPrediction={Boolean(prediction)}
           defaultGuessA={prediction?.guess_a}
           defaultGuessB={prediction?.guess_b}
@@ -83,7 +94,7 @@ export function MatchCard({ match, nowIso, canSavePredictions }: MatchCardProps)
           />
 
           <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
-            <TeamDisplay team={match.team_a} />
+            <TeamDisplay team={teamA} />
             <div className="min-w-[72px] text-center">
               <p className="text-2xl font-black tracking-tight text-ink">
                 {match.status === "finished"
@@ -93,8 +104,13 @@ export function MatchCard({ match, nowIso, canSavePredictions }: MatchCardProps)
               <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-muted">
                 {match.status === "finished" ? "Oficial" : "Partida"}
               </p>
+              {penaltyLabel ? (
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-muted">
+                  {penaltyLabel}
+                </p>
+              ) : null}
             </div>
-            <TeamDisplay team={match.team_b} />
+            <TeamDisplay team={teamB} />
           </div>
 
           <p className="mt-3 rounded-md bg-field px-3 py-2 text-center text-xs font-semibold text-muted">

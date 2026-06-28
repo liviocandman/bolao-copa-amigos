@@ -69,6 +69,9 @@ export type Database = {
           starts_at: string;
           score_a: number | null;
           score_b: number | null;
+          winner_side: "a" | "b" | null;
+          penalty_score_a: number | null;
+          penalty_score_b: number | null;
           status: "scheduled" | "finished";
           multiplier: 1 | 2 | 3;
           venue: string | null;
@@ -92,6 +95,9 @@ export type Database = {
           starts_at: string;
           score_a?: number | null;
           score_b?: number | null;
+          winner_side?: "a" | "b" | null;
+          penalty_score_a?: number | null;
+          penalty_score_b?: number | null;
           status?: "scheduled" | "finished";
           multiplier?: 1 | 2 | 3;
           venue?: string | null;
@@ -115,6 +121,9 @@ export type Database = {
           starts_at?: string;
           score_a?: number | null;
           score_b?: number | null;
+          winner_side?: "a" | "b" | null;
+          penalty_score_a?: number | null;
+          penalty_score_b?: number | null;
           status?: "scheduled" | "finished";
           multiplier?: 1 | 2 | 3;
           venue?: string | null;

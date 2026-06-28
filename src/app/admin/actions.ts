@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireProfile } from "@/lib/auth";
 import { parseDatetimeLocal } from "@/lib/dates";
-import { isMatchPhase, type MatchPhase } from "@/lib/phases";
+import { isKnockoutPhase, isMatchPhase, type MatchPhase } from "@/lib/phases";
 import { createClient } from "@/lib/supabase/server";
 
 export type AdminMatchActionState = {
@@ -35,6 +35,20 @@ function getOptionalScore(formData: FormData, field: string) {
   }
 
   return score;
+}
+
+function getWinnerSide(formData: FormData): "a" | "b" | null {
+  const winnerSide = String(formData.get("winner_side") ?? "").trim();
+
+  if (!winnerSide) {
+    return null;
+  }
+
+  if (winnerSide !== "a" && winnerSide !== "b") {
+    throw new Error("Vencedor invalido.");
+  }
+
+  return winnerSide;
 }
 
 function getMultiplier(formData: FormData): 1 | 2 | 3 {
@@ -72,21 +86,54 @@ function translateAdminError(message: string) {
     return "Informe o placar antes de finalizar o jogo.";
   }
 
+  if (message.includes("knockout_match_requires_winner")) {
+    return "Informe quem avancou no mata-mata.";
+  }
+
+  if (message.includes("penalty_scores_must_be_filled_together")) {
+    return "Informe os dois placares de penaltis.";
+  }
+
+  if (message.includes("penalty_scores_cannot_be_tied")) {
+    return "Penaltis nao podem terminar empatados.";
+  }
+
+  if (message.includes("penalty_scores_require_tied_score")) {
+    return "Informe penaltis apenas quando o placar terminar empatado.";
+  }
+
+  if (message.includes("winner_side_conflicts_with_score")) {
+    return "Vencedor nao confere com o placar informado.";
+  }
+
   return "Não foi possível salvar o jogo.";
 }
 
 function buildPayload(formData: FormData) {
   const startsAt = parseDatetimeLocal(getText(formData, "starts_at"));
+  const phase = getPhase(formData);
+  const knockoutFields = isKnockoutPhase(phase)
+    ? {
+        winner_side: getWinnerSide(formData),
+        penalty_score_a: getOptionalScore(formData, "penalty_score_a"),
+        penalty_score_b: getOptionalScore(formData, "penalty_score_b")
+      }
+    : {
+        winner_side: null,
+        penalty_score_a: null,
+        penalty_score_b: null
+      };
 
   return {
-    phase: getPhase(formData),
+    phase,
     team_a: getText(formData, "team_a"),
     team_b: getText(formData, "team_b"),
     starts_at: startsAt,
     multiplier: getMultiplier(formData),
     score_a: getOptionalScore(formData, "score_a"),
     score_b: getOptionalScore(formData, "score_b"),
-    status: getStatus(formData)
+    status: getStatus(formData),
+    ...knockoutFields
   };
 }
 

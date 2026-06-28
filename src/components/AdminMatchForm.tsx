@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Save } from "lucide-react";
 import {
   createMatchAction,
@@ -8,7 +8,7 @@ import {
 } from "@/app/admin/actions";
 import type { AdminMatchActionState } from "@/app/admin/actions";
 import { toDatetimeLocalValue } from "@/lib/dates";
-import { MATCH_PHASES } from "@/lib/phases";
+import { MATCH_PHASES, isKnockoutPhase } from "@/lib/phases";
 import type { Match } from "@/types/domain";
 
 type AdminMatchFormProps = {
@@ -23,10 +23,12 @@ const initialAdminMatchState: AdminMatchActionState = {
 
 export function AdminMatchForm({ match }: AdminMatchFormProps) {
   const action = match ? updateMatchAction : createMatchAction;
+  const [selectedPhase, setSelectedPhase] = useState(match?.phase ?? "Grupo A");
   const [state, formAction, isPending] = useActionState(
     action,
     initialAdminMatchState
   );
+  const showKnockoutFields = isKnockoutPhase(selectedPhase);
 
   return (
     <form action={formAction} className="card flex flex-col gap-4">
@@ -38,7 +40,8 @@ export function AdminMatchForm({ match }: AdminMatchFormProps) {
           <select
             className="input"
             name="phase"
-            defaultValue={match?.phase ?? "Grupo A"}
+            value={selectedPhase}
+            onChange={(event) => setSelectedPhase(event.target.value)}
             required
           >
             {MATCH_PHASES.map((phase) => (
@@ -119,6 +122,47 @@ export function AdminMatchForm({ match }: AdminMatchFormProps) {
           />
         </label>
       </div>
+
+      {showKnockoutFields ? (
+        <div className="grid gap-3 rounded-lg border border-line bg-field/60 p-3 sm:grid-cols-3">
+          <label className="flex flex-col gap-2">
+            <span className="label">Vencedor no mata-mata</span>
+            <select
+              className="input"
+              name="winner_side"
+              defaultValue={match?.winner_side ?? ""}
+            >
+              <option value="">Definir pelo placar</option>
+              <option value="a">Time A avanca</option>
+              <option value="b">Time B avanca</option>
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-2">
+            <span className="label">Penaltis A</span>
+            <input
+              className="input"
+              type="number"
+              min={0}
+              max={99}
+              name="penalty_score_a"
+              defaultValue={match?.penalty_score_a ?? ""}
+            />
+          </label>
+
+          <label className="flex flex-col gap-2">
+            <span className="label">Penaltis B</span>
+            <input
+              className="input"
+              type="number"
+              min={0}
+              max={99}
+              name="penalty_score_b"
+              defaultValue={match?.penalty_score_b ?? ""}
+            />
+          </label>
+        </div>
+      ) : null}
 
       <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
         <label className="flex flex-col gap-2">

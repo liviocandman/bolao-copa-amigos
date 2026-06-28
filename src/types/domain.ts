@@ -6,6 +6,10 @@ export type Prediction = Database["public"]["Tables"]["predictions"]["Row"];
 export type RankingRow = Database["public"]["Views"]["ranking"]["Row"];
 
 export type MatchWithPrediction = Match & {
+  display_team_a?: string;
+  display_team_b?: string;
+  team_a_resolved?: boolean;
+  team_b_resolved?: boolean;
   prediction: Prediction | null;
 };
 
@@ -26,4 +30,16 @@ export type GroupStandings = {
   group: string;
   rows: GroupStandingRow[];
   hasProvisionalTie: boolean;
+};
+
+export type ResolvedMatch = Match & {
+  display_team_a: string;
+  display_team_b: string;
+  team_a_resolved: boolean;
+  team_b_resolved: boolean;
+};
+
+export type KnockoutRound = {
+  phase: string;
+  matches: ResolvedMatch[];
 };
